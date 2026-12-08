@@ -1,0 +1,51 @@
+{
+  "patches": 26,
+  "pixels": 1703936,
+  "pixel_counts": {
+    "tp": 484795,
+    "fp": 5041,
+    "fn": 41128,
+    "tn": 1172972
+  },
+  "pooled": {
+    "dice": 0.954547289268419,
+    "iou": 0.9130468355670064,
+    "precision": 0.9897088004964927,
+    "recall": 0.9217984381744095
+  },
+  "positive_patches": 17,
+  "mean_positive_patch_dice": 0.8037726074811944,
+  "blank_patches": 9,
+  "blank_patches_with_false_positives": 0,
+  "blank_patch_fp_pixels": 0,
+  "blank_pixel_fp_rate": 0.0,
+  "start": 102,
+  "stop_exclusive": 128,
+  "stack_shape": [
+    128,
+    512,
+    512
+  ],
+  "hdf5_keys": {
+    "images": "/images",
+    "masks": "/labels"
+  },
+  "threshold": 0.8,
+  "tile_size": 256,
+  "overlap": 64,
+  "region": "center_crop",
+  "device": "cpu",
+  "cpu_threads": 3,
+  "versions": {
+    "torch": "2.12.0",
+    "numpy": "2.4.6",
+    "h5py": "3.16.0",
+    "albumentations": "2.0.8"
+  },
+  "sha256": {
+    "images": "25caee03c9c729a7b58ef5e78c5ecc0a558c5141e717030d53fd302f28dfd32d",
+    "masks": "0a2720fb3fa29b23a3f4e182cdd234d5be7efc1d9745d0915cffa6964a3c6b11",
+    "weights": "39c2fadd371a39f07c88f47dbc6a132f3d1174097be19665cb6bb715c64bc023",
+    "frames.csv": "b5a593388b4784cd9b1e57a17700b6f5674761e585a43f40790314160178192a"
+  }
+}

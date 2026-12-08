@@ -1,0 +1,46 @@
+{
+  "frames_sha256": "cb10f0f900a9991aa8c5527b09704dc027afec1dda436c45e5fb8b25a5459618",
+  "train_patches": 102,
+  "validation_patches": 26,
+  "train_camera_counts": {
+    "20210902_Au_330kX_2660e_0p1596s_01": 11,
+    "20210902_Au_330kX_2660e_0p1596s_03": 9,
+    "20210902_Au_330kX_2660e_0p1596s_04": 8,
+    "20210902_Au_330kX_2660e_0p1596s_05": 8,
+    "20210902_Au_330kX_2660e_0p1596s_06": 8,
+    "20210902_Au_330kX_2660e_0p1596s_07": 8,
+    "20210902_Au_330kX_2660e_0p1596s_08": 5,
+    "20210902_Au_330kX_2660e_0p1596s_09": 4,
+    "20210902_Au_330kX_2660e_0p1596s_10": 9,
+    "20210902_Au_330kX_2660e_0p1596s_11": 10,
+    "20210902_Au_330kX_2660e_0p1596s_12": 8,
+    "20210902_Au_330kX_2660e_0p1596s_13": 6,
+    "20210902_Au_330kX_2660e_0p1596s_14": 8
+  },
+  "validation_camera_counts": {
+    "20210902_Au_330kX_2660e_0p1596s_02": 12,
+    "20210902_Au_330kX_2660e_0p1596s_09": 5,
+    "20210902_Au_330kX_2660e_0p1596s_15": 9
+  },
+  "strata": {
+    "shared_camera": {
+      "patches": 5,
+      "cameras": 1,
+      "tp": 232727,
+      "fp": 1050,
+      "fn": 34863,
+      "tn": 1042080,
+      "pooled_dice": 0.9283698368660084
+    },
+    "unseen_camera": {
+      "patches": 21,
+      "cameras": 2,
+      "tp": 1522974,
+      "fp": 18082,
+      "fn": 147625,
+      "tn": 3816343,
+      "pooled_dice": 0.9484044830469026
+    }
+  },
+  "interpretation": "Both strata share the 2021-09-02 acquisition session. Historical validation informed threshold selection."
+}

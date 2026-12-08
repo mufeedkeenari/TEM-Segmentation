@@ -1,0 +1,9 @@
+{
+  "source": "https://data.materialsdatafacility.org/foundry/hrtem_nanoparticles_generalization_v1.1/CdSe_on_UTC.h5",
+  "doi": "10.18126/z4mr-xwk5",
+  "sha512": "b5f8bd0e0951e02c9822cc56f1f0d55ee2a67bdcebb76c829ee6040f8e0065f10cc73effb80f48f48fe2c5cded4c7e527a49aea74901bb60649f26b583a8f729",
+  "camera_frames": 11,
+  "fields": 44,
+  "sampled_area_fraction": 0.0625,
+  "preprocessing": "Whole-camera mean subtraction and population SD scaling. Native pixels; no resampling or additional flat-field correction."
+}

@@ -1,0 +1,148 @@
+{
+  "mdf_url": "https://data.materialsdatafacility.org/foundry/hrtem_nanoparticles_generalization_v1.1/CdSe_on_UTC.h5",
+  "doi": "10.18126/z4mr-xwk5",
+  "served_h5_bytes": 553743535,
+  "served_h5_sha512": "b5f8bd0e0951e02c9822cc56f1f0d55ee2a67bdcebb76c829ee6040f8e0065f10cc73effb80f48f48fe2c5cded4c7e527a49aea74901bb60649f26b583a8f729",
+  "catalogue_url": "https://search.api.globus.org/v1/index/1a57bbe5-5272-477f-9d31-343b8258b7a5/search?q=CdSe_on_UTC.h5&limit=8",
+  "catalogued_sha512": "5ddaae6a20dcee47653ba5340efa525dd5f39ca7fee67ac5388bf660fa339401d5a585750bb127fc11fd469e9cfc5d724fd948098d86dea9382d47619608d5a7",
+  "matches_catalogued_sha512": false,
+  "original_directory": "https://portal.nersc.gov/project/m3795/hrtem-generalization/2023_01_23%205nm%20CdSe%20nanoparticles%20on%20UTC/",
+  "metadata_url": "https://raw.githubusercontent.com/ScottLabUCB/HRTEM-Generalization/0da34bbadcad1965f26b37177ad8a166a2c7261b/dataset_creation/Dataset_metadata.csv",
+  "metadata_sha256": "a0b88c54bdd92870f47e3cdd34b0f7f140d849a17fe916a69d0b638c9df56935",
+  "camera_mapping": "MDF 0000 through 0010 correspond in order to author filenames 01 through 11.",
+  "comparison": "All 4096 x 4096 pixel positions per camera. Direct PNG uint8 equality. DM3 float32 converted to little-endian float16 and compared by bit pattern. Original coordinates throughout.",
+  "scope": "Tests image and label content of the received file. Whole-container SHA-512 is recorded separately.",
+  "versions": {
+    "ncempy": "1.17",
+    "numpy": "2.4.6",
+    "Pillow": "12.2.0",
+    "h5py": "3.16.0"
+  },
+  "camera_count": 11,
+  "pixel_positions_per_modality": 184549376,
+  "float16_image_bit_mismatches": 0,
+  "uint8_mask_mismatches": 0,
+  "cameras": [
+    {
+      "camera_key": "0000",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_01.dm3",
+      "dm3_sha256": "59fd69ebb5deff4bdee839c8342e7645be6af75abca510bf72fb41920c6c0003",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_01_label.png",
+      "mask_sha256": "6baed1a035c6a68c0a067b478c04747b9773df58172a6b2f0a9ed1775a1f4be9",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.4996337890625
+    },
+    {
+      "camera_key": "0001",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_02.dm3",
+      "dm3_sha256": "b83aa2328a5138c0c69910630d2ea8fcae9872c51aee1e57b7ddf1edc924af09",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_02_label.png",
+      "mask_sha256": "183f295e86d0a81f9b394d682a8bb373b515a9df8e0db7cf0c5dfc357a95f2e5",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.5322265625
+    },
+    {
+      "camera_key": "0002",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_03.dm3",
+      "dm3_sha256": "787a3d061b1c7ccbdbe490d5f3319e1fe125d1a16e3187797bd7167fe184dc52",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_03_label.png",
+      "mask_sha256": "e6187e86bcdfd7e73022fb7b50869dcf3453cf6b200b0a31816b4e63e631ea1e",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.5
+    },
+    {
+      "camera_key": "0003",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_04.dm3",
+      "dm3_sha256": "a4c1c196166ab4df39ece8ef6eca84a05d50052f26466806c5bd8647be0f08f2",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_04_label.png",
+      "mask_sha256": "2ee6c2e41708daf4ec971233b5ff7655adf26d1fbc9acdc041d3be0aff7e0321",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.521240234375
+    },
+    {
+      "camera_key": "0004",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_05.dm3",
+      "dm3_sha256": "07b1f28a1c8599c7967e99663c5af8b3592387b8df629469d5b283a4971f810d",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_05_label.png",
+      "mask_sha256": "4251e834bfc6843aef1e8f1bea0f61defe3e2dd76d751e4ad6c90dd755fde55f",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.498779296875
+    },
+    {
+      "camera_key": "0005",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_06.dm3",
+      "dm3_sha256": "6d3c67ad003dce8db094abb89c9b6c84c0e99ea7ba0c61b7760c13e716c7429e",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_06_label.png",
+      "mask_sha256": "116b28eeeae98abccb645e2de97ebd91f6f2cfef60f2b23b7e5af7a3a2cd0014",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.4998779296875
+    },
+    {
+      "camera_key": "0006",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_07.dm3",
+      "dm3_sha256": "6f0f5253f2eec2171857563f121ff01aea96c32727bd0d23f18df251d120cea8",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_07_label.png",
+      "mask_sha256": "90a954d2df3745be1e94279abd49937aad3ca8c68abbd8bc315c83f8736ea627",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.4986572265625
+    },
+    {
+      "camera_key": "0007",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_08.dm3",
+      "dm3_sha256": "4eed0857f19b5335f9a64015a831d0584939f1364d3a4021d852f705857831cd",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_08_label.png",
+      "mask_sha256": "cbdfa2e584d1658e742e83027ca067c98714df24ca20d74bdcb8e072b05512d4",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.4996337890625
+    },
+    {
+      "camera_key": "0008",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_09.dm3",
+      "dm3_sha256": "530183012c05fe7b194719768e60c23fdef3bd48743441372a4a0931a4e85a7d",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_09_label.png",
+      "mask_sha256": "4bf83a5fe90f86b579690026c481ea99ca4a6d14bb9b38919c16ae4793fb4260",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.499755859375
+    },
+    {
+      "camera_key": "0009",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_10.dm3",
+      "dm3_sha256": "4fb5c2ada0b0e94c4c3dae3a63124a1187a1c36b734afcd405f3ce77efa1845d",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_10_label.png",
+      "mask_sha256": "c69c9ff4fc47db543f15881497ffcda282b47572e5875b30e544c4ff93a61e7b",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.4993896484375
+    },
+    {
+      "camera_key": "0010",
+      "dm3_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_11.dm3",
+      "dm3_sha256": "9891a3eee24f62a244895f67d15f1b3d56a69b8ffe2255e033178c9bd1786c79",
+      "mask_filename": "20230123_CdSe_UTC_330kx_2640e_0p1596s_11_label.png",
+      "mask_sha256": "45fd4533ba7e5fa7dc3f11dea8afba47c00e0b0d1576d62311666effad0cf1db",
+      "pixels": 16777216,
+      "float16_image_bit_mismatches": 0,
+      "uint8_mask_mismatches": 0,
+      "max_abs_original_minus_served_intensity": 0.497802734375
+    }
+  ]
+}
