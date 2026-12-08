@@ -1,0 +1,924 @@
+{
+  "source": "https://doi.org/10.7941/D1SP93",
+  "source_metadata": "https://raw.githubusercontent.com/ScottLabUCB/HRTEM-Generalization/0da34bbadcad1965f26b37177ad8a166a2c7261b/dataset_creation/Dataset_metadata.csv",
+  "raw_label_root": "https://portal.nersc.gov/project/m3795/hrtem-generalization/2021_09_02%2010nm%20Au%20nanoparticles%20on%20UT%20C/Labels/",
+  "input_sha256": {
+    "images": "25caee03c9c729a7b58ef5e78c5ecc0a558c5141e717030d53fd302f28dfd32d",
+    "masks": "0a2720fb3fa29b23a3f4e182cdd234d5be7efc1d9745d0915cffa6964a3c6b11"
+  },
+  "raw_label_sha256": {
+    "20210902_Au_330kX_2660e_0p1596s_01_label.png": "f553499b9892e4b8dda449be0009c2a23f88db10e63db8f7c513e0e86e837e65",
+    "20210902_Au_330kX_2660e_0p1596s_02_label.png": "6026e4b3a9b1aa39cfd37d26b50b0bc453b7d65e3ba06219e6af1d9f1e5914b7",
+    "20210902_Au_330kX_2660e_0p1596s_03_label.png": "8848acaa52899aeb325c237ff6bfb434e5c09a278aea50e09c7a841b2e955060",
+    "20210902_Au_330kX_2660e_0p1596s_04_label.png": "91f246697a5b4373894c1be6b57de4a7014759f80eaaf3c68654a5ae1dec4b95",
+    "20210902_Au_330kX_2660e_0p1596s_05_label.png": "6fbd17c33ba3d7cf76544cda9ef05c7ee25aa991a859a14d24b9e3a19c5e4543",
+    "20210902_Au_330kX_2660e_0p1596s_06_label.png": "6c391763491f40f178b38846a0951fa6b22849c1ff2604ab793a331f65c19f78",
+    "20210902_Au_330kX_2660e_0p1596s_07_label.png": "550de0eb4153b03a66405e6af18402b25c71c75248768185f5437d907e314795",
+    "20210902_Au_330kX_2660e_0p1596s_08_label.png": "fe30277afc5d62335b3d995086552eb4939c444c995eeb70cf7f0abceb15db84",
+    "20210902_Au_330kX_2660e_0p1596s_09_label.png": "20f07bbd16622a6759b93ed482a5e249d7a9688e2a2d460a1dafcfb1a29fcfa7",
+    "20210902_Au_330kX_2660e_0p1596s_10_label.png": "08cf7eb03333885278da93819742b106fb425b94b754a3bd00bbc5d9be8b8be4",
+    "20210902_Au_330kX_2660e_0p1596s_11_label.png": "3c52c118e6dc70746863d7980ce62e4ea70871a347903303d71d8def44e09e8a",
+    "20210902_Au_330kX_2660e_0p1596s_12_label.png": "47cae6a1b19e448645c430f6400a79176c71842da1028b70480abf8499cf6bef",
+    "20210902_Au_330kX_2660e_0p1596s_13_label.png": "2e21380930ad34c5a749a95df416a1fdb42ae80b0ea62cc0b407ac4fc42184e6",
+    "20210902_Au_330kX_2660e_0p1596s_14_label.png": "9eaa5a4aa6e31976c358410b41907f1bfc0e867270fe11ecd6b907f5b12e795f",
+    "20210902_Au_330kX_2660e_0p1596s_15_label.png": "649de79fbd162eac924a100ba99fb698d7f9e8409346824f718c751cba15c3b0"
+  },
+  "patches": [
+    {
+      "index": 0,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_14",
+      "top": 0,
+      "left": 1536,
+      "packed_mask_sha256": "c6672b4c3d181c738c104667113030345c3ee0ca4a01af46cefb1aae29032309"
+    },
+    {
+      "index": 1,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_14",
+      "top": 0,
+      "left": 2048,
+      "packed_mask_sha256": "853c04eddf7b7f9f111c40b61bc904b197e6ed2fcd3177c3c8a9ff229f870567"
+    },
+    {
+      "index": 2,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_14",
+      "top": 512,
+      "left": 1536,
+      "packed_mask_sha256": "fe87f29e57cca8f1374c3fd94852a033dae26254bfc6071c3c10dd7449738bf4"
+    },
+    {
+      "index": 3,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_14",
+      "top": 512,
+      "left": 2048,
+      "packed_mask_sha256": "de73fb1e3f17dc8c937a7c88bad7d6656ebc713432618066db5db22b9fde51d3"
+    },
+    {
+      "index": 4,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_14",
+      "top": 3072,
+      "left": 1536,
+      "packed_mask_sha256": "e7a07c072b114c06faf41f821a6676ab8fac50b2fec820aca63a7533030d39a1"
+    },
+    {
+      "index": 5,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_14",
+      "top": 3072,
+      "left": 2048,
+      "packed_mask_sha256": "cb3fc5b299c4a7997272b94036418101e5ab46febba76a0e1381e3dfdc66480e"
+    },
+    {
+      "index": 6,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_14",
+      "top": 3584,
+      "left": 1536,
+      "packed_mask_sha256": "4affae29ca05ebad0f4123e1b1ec235529e7fe8564d0edc190416132c5ad85cb"
+    },
+    {
+      "index": 7,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_14",
+      "top": 3584,
+      "left": 2048,
+      "packed_mask_sha256": "eeb8332aaedcbe5bf20b096856d23d613ef4fd2f3ca45e607f08f4f960dfa978"
+    },
+    {
+      "index": 8,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_13",
+      "top": 1024,
+      "left": 3072,
+      "packed_mask_sha256": "33e2b95321dcf315b7c97b226828f26ded0f66cfd494bf7225cc3004c855037b"
+    },
+    {
+      "index": 9,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_13",
+      "top": 1536,
+      "left": 3072,
+      "packed_mask_sha256": "f73617173743e43ead4f1e8e31e9619bf5e360e421141dff151ac516ee087ffe"
+    },
+    {
+      "index": 10,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_13",
+      "top": 2560,
+      "left": 0,
+      "packed_mask_sha256": "0cb4123f6afc16bcf307e5376e59c4fc38b50612746aee120956d7e41a6644ca"
+    },
+    {
+      "index": 11,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_13",
+      "top": 2560,
+      "left": 512,
+      "packed_mask_sha256": "ba1f4044587b8607c46fee46da3d4fb5655b1dfaaf3504154feccb671eafbba4"
+    },
+    {
+      "index": 12,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_13",
+      "top": 3072,
+      "left": 0,
+      "packed_mask_sha256": "c00d0be5a5728d126ddd53986c03efea4eeb14966a1a0c0a8eb72c1edd8442c6"
+    },
+    {
+      "index": 13,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_13",
+      "top": 3072,
+      "left": 512,
+      "packed_mask_sha256": "0a62c9f959b641362835512ab6238b021b0987238eda19af7015a8630af2907e"
+    },
+    {
+      "index": 14,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_04",
+      "top": 0,
+      "left": 3584,
+      "packed_mask_sha256": "380d106ada4faf1b50f751d3f4785578a03fe6090f34354fa334a605a4e0b258"
+    },
+    {
+      "index": 15,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_04",
+      "top": 512,
+      "left": 2560,
+      "packed_mask_sha256": "802921354c913eef7e5276df8cd1d43dac3bcc672eb8353006df7fea918e8338"
+    },
+    {
+      "index": 16,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_04",
+      "top": 512,
+      "left": 3072,
+      "packed_mask_sha256": "3cff55def91a9d7acfac45fd67cce8930416dd7130c7670e5140c7b39a830b1c"
+    },
+    {
+      "index": 17,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_04",
+      "top": 512,
+      "left": 3584,
+      "packed_mask_sha256": "aea133c88c3c3624b864b0d1344245fb56422b598650e0e22ee85205a87a21b8"
+    },
+    {
+      "index": 18,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_04",
+      "top": 1024,
+      "left": 2560,
+      "packed_mask_sha256": "6000256380397ab5cfd46723ddead4e92de1e6ae59648bf1cc4c1fadaf2aa98a"
+    },
+    {
+      "index": 19,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_04",
+      "top": 1024,
+      "left": 3072,
+      "packed_mask_sha256": "ffa49013ba2c9e663da8a4c3c609e384102ee86dda9472a3f3d47eea5277c128"
+    },
+    {
+      "index": 20,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_04",
+      "top": 3072,
+      "left": 2048,
+      "packed_mask_sha256": "b0e94a847bcc04b713f2939d2bef71cd6d3fea72a702545f25f7b187a4ea8e31"
+    },
+    {
+      "index": 21,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_04",
+      "top": 3072,
+      "left": 2560,
+      "packed_mask_sha256": "783b1120014d227d0339d919ebb98f0c558f3dc4e8630f7df6e8405c36c9798c"
+    },
+    {
+      "index": 22,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 512,
+      "left": 1024,
+      "packed_mask_sha256": "33af052660208ac4f6131e826f76257f8cac8046db28e94e9990ddf0788f99dc"
+    },
+    {
+      "index": 23,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 512,
+      "left": 1536,
+      "packed_mask_sha256": "d2ee1daeb5f3c2fec0cf7005347d18b77428f526163850aed829444d7baccf24"
+    },
+    {
+      "index": 24,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 1024,
+      "left": 1536,
+      "packed_mask_sha256": "8764c7f7d7c69c320b09c49ad46593cf1218337ad3508de427c8c5ce9e1e2721"
+    },
+    {
+      "index": 25,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 1536,
+      "left": 1536,
+      "packed_mask_sha256": "9252214286c1336227e178b019b4382a8e997fab03991d54cdf144710600d531"
+    },
+    {
+      "index": 26,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 2560,
+      "left": 0,
+      "packed_mask_sha256": "5271e0297d08ed810ed8d443c1e84e5a13f04a7634fbd6f08d1c1837e286c011"
+    },
+    {
+      "index": 27,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 3072,
+      "left": 0,
+      "packed_mask_sha256": "335143371e1e3ed722ff9d23906cdfe8df8579a618d25329ac618c9b7e22576f"
+    },
+    {
+      "index": 28,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 3072,
+      "left": 512,
+      "packed_mask_sha256": "dd8d1ec70c4d621e7fa19550a8dce3037c83c0789786f1c7567f15bbe893ffca"
+    },
+    {
+      "index": 29,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 3584,
+      "left": 0,
+      "packed_mask_sha256": "f713ee78fd1478fe110167539dd0b2c1554497f9ac46a7041b6ff1dca46d908f"
+    },
+    {
+      "index": 30,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_10",
+      "top": 3584,
+      "left": 512,
+      "packed_mask_sha256": "6c178ec83e5848621bc954114ece924bbc18a784979f40a2746ca1e34b5a158d"
+    },
+    {
+      "index": 31,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_08",
+      "top": 0,
+      "left": 3584,
+      "packed_mask_sha256": "98b132fa133a19b42a405084e3d24e54e9cf8bd37aaaed33c879ca6b6dd83c6d"
+    },
+    {
+      "index": 32,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_08",
+      "top": 512,
+      "left": 3072,
+      "packed_mask_sha256": "1ca4a8f4e948cde592cd6bfebdef708f23fc690b401f78b50cc4e5c8a0c85b01"
+    },
+    {
+      "index": 33,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_08",
+      "top": 512,
+      "left": 3584,
+      "packed_mask_sha256": "7f0f9a0fc7c72529daf63a06bfbe4b959d5f14e0debbf6faa49f7a820d0affc5"
+    },
+    {
+      "index": 34,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_08",
+      "top": 2048,
+      "left": 1536,
+      "packed_mask_sha256": "0fcffde55f79bc4bd8a811613910778969a1deabad91d888c0456d3cf3cb414f"
+    },
+    {
+      "index": 35,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_08",
+      "top": 2560,
+      "left": 1536,
+      "packed_mask_sha256": "b2908b0805904cc9a8a48fbe6680134e7aaa51dd8551e6f8204723bf9d25bff6"
+    },
+    {
+      "index": 36,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_07",
+      "top": 512,
+      "left": 512,
+      "packed_mask_sha256": "0f547f6acd4c53d92d7fd97c778fe940c2af992c9e419e053780085a0d2f0d45"
+    },
+    {
+      "index": 37,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_07",
+      "top": 512,
+      "left": 1024,
+      "packed_mask_sha256": "d1a01a2ed58348386580128e910c7e9399ae6cf288e06172c813154790e47fa7"
+    },
+    {
+      "index": 38,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_07",
+      "top": 1024,
+      "left": 512,
+      "packed_mask_sha256": "d12b2b27e29498a097b5fe5b3471eafc46d641bc64a44fb89b8493bb1fad8298"
+    },
+    {
+      "index": 39,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_07",
+      "top": 1024,
+      "left": 1024,
+      "packed_mask_sha256": "1156f3ea8d1e3b291d178cfa1cc136221c0dccbaf326a0be76dd3d2b55028def"
+    },
+    {
+      "index": 40,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_07",
+      "top": 2048,
+      "left": 512,
+      "packed_mask_sha256": "fafbb0579b66420a4b0abe30646287c93c4d6b02286f2831a32aa749b5fecfbb"
+    },
+    {
+      "index": 41,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_07",
+      "top": 2048,
+      "left": 1024,
+      "packed_mask_sha256": "fb9825a4f4b02cf46da73e595fcf03c13412006ad7ab6737bdce391ad7ca0fcf"
+    },
+    {
+      "index": 42,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_07",
+      "top": 3072,
+      "left": 2560,
+      "packed_mask_sha256": "da9b860e6dc26c5df5a00b7c17d807a12e05cce4660652b22dd49b6babe1f380"
+    },
+    {
+      "index": 43,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_07",
+      "top": 3584,
+      "left": 2560,
+      "packed_mask_sha256": "5912c3c60d59076e10d3c11e620e54faafaed782a8f8dcdcbab54a27cf8564c6"
+    },
+    {
+      "index": 44,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_12",
+      "top": 512,
+      "left": 2560,
+      "packed_mask_sha256": "5e6d6028ade225be95d67d63e0c6afb2c535de87470fde73f61c012af08d3146"
+    },
+    {
+      "index": 45,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_12",
+      "top": 512,
+      "left": 3072,
+      "packed_mask_sha256": "8875a6d9e22e63db88bfe760e19c011ad4a1b16460ba0c0f939b55a4471db591"
+    },
+    {
+      "index": 46,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_12",
+      "top": 512,
+      "left": 3584,
+      "packed_mask_sha256": "47efa8d25f374f9684a5915f382e2401b23d7ee3647745ec0a9c011f6e14e477"
+    },
+    {
+      "index": 47,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_12",
+      "top": 1024,
+      "left": 2560,
+      "packed_mask_sha256": "5cb09dab8065d7e34832d0cb47c59e6032e9cc174539bf0b8bab5deaa24d4e22"
+    },
+    {
+      "index": 48,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_12",
+      "top": 1024,
+      "left": 3072,
+      "packed_mask_sha256": "89999fe994b2be470c4ab7bbaf6725fa17903bd34d30346bcbae6743852fc218"
+    },
+    {
+      "index": 49,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_12",
+      "top": 1024,
+      "left": 3584,
+      "packed_mask_sha256": "270d6c9810296d6a4f36e7cb8bca08384ddf499b5c8216181c419d2b8d468217"
+    },
+    {
+      "index": 50,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_12",
+      "top": 2560,
+      "left": 0,
+      "packed_mask_sha256": "21cd6ec4ad42e7e7e4e6908c0c9c295b64e8b47f55ebea0b31d8196480cdc115"
+    },
+    {
+      "index": 51,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_12",
+      "top": 2560,
+      "left": 512,
+      "packed_mask_sha256": "b1a8386183ae3dafa6d31feb89f4598e8a4eb99b2929b6100481e3c99f139a09"
+    },
+    {
+      "index": 52,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_06",
+      "top": 0,
+      "left": 1024,
+      "packed_mask_sha256": "482df90b27ff0f0eefa071037fffa6ad01727d0fa926e4dfb6735f7df4d9d876"
+    },
+    {
+      "index": 53,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_06",
+      "top": 0,
+      "left": 1536,
+      "packed_mask_sha256": "43dfdc370519ae2c28207bd968ccce662edff760b23c360cc881c6ddead1b3fa"
+    },
+    {
+      "index": 54,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_06",
+      "top": 512,
+      "left": 1536,
+      "packed_mask_sha256": "b4cb02983e5414f8100f30319485ddb17308293de2f6db5a17e6746a94e6893f"
+    },
+    {
+      "index": 55,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_06",
+      "top": 2048,
+      "left": 2048,
+      "packed_mask_sha256": "4c93dcc39404cdcd402a2969c55d7bdc66453c2ef1690ddb8ab2ae4d898924dc"
+    },
+    {
+      "index": 56,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_06",
+      "top": 2048,
+      "left": 2560,
+      "packed_mask_sha256": "347d0d52267e828181e5a0499f8fa1027ff19067605dbb2a93a398da349d1645"
+    },
+    {
+      "index": 57,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_06",
+      "top": 2560,
+      "left": 2048,
+      "packed_mask_sha256": "205b5de931f3b91a6d64a86ee3b46598bc7725441fb245265a0a40a5939306b1"
+    },
+    {
+      "index": 58,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_06",
+      "top": 2560,
+      "left": 2560,
+      "packed_mask_sha256": "092d43b309a2918c03fa14ac07eba911ae2cf10ba06b1d827bb0044e8ce0b2b4"
+    },
+    {
+      "index": 59,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_06",
+      "top": 2560,
+      "left": 3072,
+      "packed_mask_sha256": "0ff166260f2170fecefeb4e973d487cca1ed5913aa2988b6054cbeec77ee7b64"
+    },
+    {
+      "index": 60,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_05",
+      "top": 512,
+      "left": 2048,
+      "packed_mask_sha256": "d4a9a4f9f6ada92546948ab66e89caf190533cb2eb98892e70e6bfef944a5eec"
+    },
+    {
+      "index": 61,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_05",
+      "top": 1024,
+      "left": 2048,
+      "packed_mask_sha256": "739958e5ac754509545e4e36089637e253eda2a6a0a368db5df73034077538f5"
+    },
+    {
+      "index": 62,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_05",
+      "top": 1536,
+      "left": 0,
+      "packed_mask_sha256": "c20c624728cd4c0992e89e659c066e06cd53e48d69768071f42bf032107cbf2a"
+    },
+    {
+      "index": 63,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_05",
+      "top": 1536,
+      "left": 512,
+      "packed_mask_sha256": "c77530862240f7441c6e433e70f4dc10b1621de11bd9238ff70f8c7e6ae1aef1"
+    },
+    {
+      "index": 64,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_05",
+      "top": 1536,
+      "left": 1536,
+      "packed_mask_sha256": "39e980be7951466dae6cf2d8254a697e0a5d967a49884074668b902fe75d6e16"
+    },
+    {
+      "index": 65,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_05",
+      "top": 1536,
+      "left": 2048,
+      "packed_mask_sha256": "abd4996a9a32e7ccfedec06c71d0126f4835ed1a807303939d36ed23da11050e"
+    },
+    {
+      "index": 66,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_05",
+      "top": 2560,
+      "left": 3584,
+      "packed_mask_sha256": "95c6256d66d754ae0630dfc7d9ac609619a6ff3c32d8a96ac7dcffb17cb107bb"
+    },
+    {
+      "index": 67,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_05",
+      "top": 3072,
+      "left": 3584,
+      "packed_mask_sha256": "71ca93be02c780bfd7f62c6c82e090abff5c3468469c44b0fcbf720f3035a084"
+    },
+    {
+      "index": 68,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 0,
+      "left": 512,
+      "packed_mask_sha256": "35ddc73e6176f167f25107a19aad7e170fa9d8a34f01ffa8cd294daa64f5835b"
+    },
+    {
+      "index": 69,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 0,
+      "left": 1024,
+      "packed_mask_sha256": "ca2fe1f80ca5e91f75b2a5800c1be42d8518f91a626a11492a8fcd65a7a30d51"
+    },
+    {
+      "index": 70,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 512,
+      "left": 0,
+      "packed_mask_sha256": "ce05cadd38383bb9768dcdb5a9c29fc38c136ad4f75cf305eb6e301944809da4"
+    },
+    {
+      "index": 71,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 512,
+      "left": 512,
+      "packed_mask_sha256": "116fc77d9b33598e429125cc5a55cc250c5c7e86f762f98772cbbd75e93c25a5"
+    },
+    {
+      "index": 72,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 512,
+      "left": 1024,
+      "packed_mask_sha256": "35d29b023f5313cb7549a2a6f7c95bea345f7d5d91fdd432d079f4b8f32d311f"
+    },
+    {
+      "index": 73,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 2048,
+      "left": 3584,
+      "packed_mask_sha256": "3ea4b803d654831be9a6c5e514a3bf2a5be08d60c9068e214d57c8091c7f2e2c"
+    },
+    {
+      "index": 74,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 2560,
+      "left": 2048,
+      "packed_mask_sha256": "8ec2ab9a65d99b5ac4d3e746b6f6922513423447fdd3aab4a7263030404e7ff2"
+    },
+    {
+      "index": 75,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 2560,
+      "left": 2560,
+      "packed_mask_sha256": "b855c5e040b8b3af7afa98542c4132a5fe3e7b55cfd7dfc386ccfcc358218f1a"
+    },
+    {
+      "index": 76,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_03",
+      "top": 2560,
+      "left": 3584,
+      "packed_mask_sha256": "878930d9a14215a3a4f69b503a8381312290fbbb886a6c13a0d9298292276d3a"
+    },
+    {
+      "index": 77,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 0,
+      "left": 1536,
+      "packed_mask_sha256": "c1ee6facea010978e78a104ed9cfacd45f3ba9c05da5da0ff77ce4ed1aedec26"
+    },
+    {
+      "index": 78,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 0,
+      "left": 2048,
+      "packed_mask_sha256": "c09cf55044d8ca8847aaeddcb4c42626bb17b4c825b9983b42cbabb378742b23"
+    },
+    {
+      "index": 79,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 0,
+      "left": 2560,
+      "packed_mask_sha256": "f78767a9f284fee4d72a902b875d01698a01d5e2f516e7d06f74f2142cffc88a"
+    },
+    {
+      "index": 80,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 512,
+      "left": 2048,
+      "packed_mask_sha256": "99110de48280099f9a00827f3bde103ad0e1181485e47c76f4c9fdd356d9ca58"
+    },
+    {
+      "index": 81,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 512,
+      "left": 2560,
+      "packed_mask_sha256": "82b75da00715144a7da9f01743e5b825383d959453f9e815bb7e6d63b9318c46"
+    },
+    {
+      "index": 82,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 2048,
+      "left": 2560,
+      "packed_mask_sha256": "f5ebff4b16af603f86d9237ae5d543fef2e3583bd95302407b61ec1154c81f3d"
+    },
+    {
+      "index": 83,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 2048,
+      "left": 3072,
+      "packed_mask_sha256": "d2cc21c4a6b5fc1bc15e98fd7ac78b42df39c182ec96aad1e683f74e5e315a1f"
+    },
+    {
+      "index": 84,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 2560,
+      "left": 2560,
+      "packed_mask_sha256": "4463ba6bd3c0197f31046c676af29aafcbebe1b49d1c7c53f5f1a893acb8fc64"
+    },
+    {
+      "index": 85,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 2560,
+      "left": 3072,
+      "packed_mask_sha256": "d31489384b25fb4e7f6c4b33237fa407d1ed4cc51c4fa6e88009144842ca5ae1"
+    },
+    {
+      "index": 86,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_11",
+      "top": 3072,
+      "left": 2560,
+      "packed_mask_sha256": "d8a3ea13d4cceed64b5a6db32fc0caa36e58f117491475067890b461276698a2"
+    },
+    {
+      "index": 87,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 1024,
+      "left": 2560,
+      "packed_mask_sha256": "f5c628ec1e18d4af05000817ec4a0f90a1eb3bee8d904ffb746b57e83244a979"
+    },
+    {
+      "index": 88,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 1024,
+      "left": 3072,
+      "packed_mask_sha256": "c18fa3ac431addc4f550083cfc630ddee8c3d26da5a769e5b9284c29cab8fc58"
+    },
+    {
+      "index": 89,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 1536,
+      "left": 2560,
+      "packed_mask_sha256": "10a8502383d7a6d7217e011e4ea800ad75ba68d2df3986bd30e3222ba6d8040f"
+    },
+    {
+      "index": 90,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 1536,
+      "left": 3072,
+      "packed_mask_sha256": "3cecfdc69549f1085d538184618ee6be6eb8c65d968aa038f351d80c1d72d34e"
+    },
+    {
+      "index": 91,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 2048,
+      "left": 2560,
+      "packed_mask_sha256": "e7209f5611e39c72da1301c51d0f8609dc2279a20a33bde2f043d1ec3d9dae8b"
+    },
+    {
+      "index": 92,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 2048,
+      "left": 3072,
+      "packed_mask_sha256": "661407e518c008b09ed8d7fdf951724557ba9d4ff51072c9008128fb5078b300"
+    },
+    {
+      "index": 93,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 2560,
+      "left": 2048,
+      "packed_mask_sha256": "48f5833c55b5a37d1c7e38782f864bb01482a1a6bad5620f49a97b68d312c6b5"
+    },
+    {
+      "index": 94,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 2560,
+      "left": 2560,
+      "packed_mask_sha256": "4ffe9958b9178d3b51e1aba894958f5817a2d1d2819829e5f42df7902227badd"
+    },
+    {
+      "index": 95,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 3072,
+      "left": 1024,
+      "packed_mask_sha256": "1cf8a5a5b9f59f660cc6ad4e09aa47a6e3da2e93d72937736df4a095251e308f"
+    },
+    {
+      "index": 96,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 3072,
+      "left": 2560,
+      "packed_mask_sha256": "df2af0871bc99f59db0999108bbb9265cc18584fc12709f5a1221190661009dc"
+    },
+    {
+      "index": 97,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_01",
+      "top": 3584,
+      "left": 1024,
+      "packed_mask_sha256": "e2e768b6c3443024579e7b7249afc6c4368f5194dbb4f7b4033dc28795f08b7e"
+    },
+    {
+      "index": 98,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 0,
+      "left": 3072,
+      "packed_mask_sha256": "87da5b82967f53a45b5bacd64f5287dff8edb1fc641642ccb263966b197f46d8"
+    },
+    {
+      "index": 99,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 512,
+      "left": 2560,
+      "packed_mask_sha256": "1f97a1023ffc1d8823326dbd07f74e9f0891b4e2330233d40735c452430a7bd8"
+    },
+    {
+      "index": 100,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 512,
+      "left": 3072,
+      "packed_mask_sha256": "19546d832cd753a3f92fb48dea2c79be4ea1b47f52ef61c51ac14e54cf1fcb5d"
+    },
+    {
+      "index": 101,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 1024,
+      "left": 2560,
+      "packed_mask_sha256": "41617f0743a8a838529d5f50095855c08c7ce2814f1373afb1fa08e6a1632103"
+    },
+    {
+      "index": 102,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 1024,
+      "left": 3072,
+      "packed_mask_sha256": "233b9d3a0431e84131dd0f8cd9f02f7b0b684612d1e4434c9f740913173ed222"
+    },
+    {
+      "index": 103,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 3072,
+      "left": 1536,
+      "packed_mask_sha256": "182c2c0d85740029fabf5a790f78f91d40e5d9ac64dc38a1b46d07b495a590b8"
+    },
+    {
+      "index": 104,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 3072,
+      "left": 2048,
+      "packed_mask_sha256": "1bf5bf49b4f2621b4de683af51ba76735d2ec15b9f97d6966a1a53f7e8b284e4"
+    },
+    {
+      "index": 105,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 3584,
+      "left": 1536,
+      "packed_mask_sha256": "778aaf9d8d3fb89d769620e1433e77600bccf858c86dd66737d9c3091d90f266"
+    },
+    {
+      "index": 106,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_09",
+      "top": 3584,
+      "left": 2048,
+      "packed_mask_sha256": "cb4fb3ca935d6550cf8f6e46e6a757f69e83c0be2db9e095dedb4d469de65eec"
+    },
+    {
+      "index": 107,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 1024,
+      "left": 512,
+      "packed_mask_sha256": "26201345bc3cd8cf8a767dab3c582f38b5c4e439195053c99fca98239489378c"
+    },
+    {
+      "index": 108,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 1024,
+      "left": 1024,
+      "packed_mask_sha256": "5084979447999379a9f0589b3087120cc839e0cb926171ba5b962c02da9b04fc"
+    },
+    {
+      "index": 109,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 1536,
+      "left": 512,
+      "packed_mask_sha256": "1518983b0c8ecb9024a586b151c126310e56a6c240e75eee9b29dd22af73e2d7"
+    },
+    {
+      "index": 110,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 1536,
+      "left": 1024,
+      "packed_mask_sha256": "da3b860855ff647405c7f28f002dac108803d16f0d072caddf2270f1d83a053c"
+    },
+    {
+      "index": 111,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 1536,
+      "left": 1536,
+      "packed_mask_sha256": "d89e7a96375d76935680c756d1e9ea188c3760fefcaec6c9a57f76a11055faa2"
+    },
+    {
+      "index": 112,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 2048,
+      "left": 512,
+      "packed_mask_sha256": "eb9e4276d44fb7f9a69ef02d1f23be3463b3c33b146eb1d0c31fa402944da45f"
+    },
+    {
+      "index": 113,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 2048,
+      "left": 1024,
+      "packed_mask_sha256": "7cb2c9a13c1d0240db6caf9ed6065e39c6e7595ca5d595be553d07b5351064b6"
+    },
+    {
+      "index": 114,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 2560,
+      "left": 3584,
+      "packed_mask_sha256": "e5e8a0c8b89e64477f07595e81a35c3f49ed5024cdd0eafb44084cf3a0547684"
+    },
+    {
+      "index": 115,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_15",
+      "top": 3072,
+      "left": 3584,
+      "packed_mask_sha256": "cd578e460b290cea58a0693604a3a3471d320bb4d463743abd231f8a8846a86d"
+    },
+    {
+      "index": 116,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 0,
+      "left": 1024,
+      "packed_mask_sha256": "d58052de39f4cb7529f0b56fbe004f3f5da5230204ef92976c01be983d6a415b"
+    },
+    {
+      "index": 117,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 0,
+      "left": 1536,
+      "packed_mask_sha256": "66d699ffb939ce00d40b06d198d9e0d241271831645e21371f881cc7a5c6bac8"
+    },
+    {
+      "index": 118,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 0,
+      "left": 2048,
+      "packed_mask_sha256": "40855b159f7af50f2eda15eb147b47791e4a540fd09f60a015b49742f2f0e8cc"
+    },
+    {
+      "index": 119,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 1024,
+      "left": 2048,
+      "packed_mask_sha256": "6918cd80578e58bd3cddcb881dbcf233430ed6c8de8541f755c3f03cdad6206a"
+    },
+    {
+      "index": 120,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 1024,
+      "left": 2560,
+      "packed_mask_sha256": "a615be39bdad4f39e7b0e3b7cb5ed464be90bee6a336d8a9746fa068992c7362"
+    },
+    {
+      "index": 121,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 1536,
+      "left": 2048,
+      "packed_mask_sha256": "6494b708328207b58be86d00e0d886c0b7b68e9bf6ef9431bc498fe65af76689"
+    },
+    {
+      "index": 122,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 1536,
+      "left": 2560,
+      "packed_mask_sha256": "94f9d0814712cb5e38321384dae30eaf907afdf0368b398c5b0dd4f4f116ea6a"
+    },
+    {
+      "index": 123,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 2560,
+      "left": 1536,
+      "packed_mask_sha256": "e6c6bfdcc1f5ffee31352bd0c43683c787320fb6b9b80098f9fb5ee908313511"
+    },
+    {
+      "index": 124,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 2560,
+      "left": 2048,
+      "packed_mask_sha256": "4c55ae62a3b4cdf2933b0c5b2b0ceb382267a54f51d5676a0356fb383c96dca2"
+    },
+    {
+      "index": 125,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 3584,
+      "left": 0,
+      "packed_mask_sha256": "7e936cd5d723f5fe5fed06f92a11fd388d756d6d3aad615d28e10f9e786b71a5"
+    },
+    {
+      "index": 126,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 3584,
+      "left": 512,
+      "packed_mask_sha256": "1512277c8f4fd79fe48488f48c9a8fdeac348f7495c7c089ffaaefb6fd37ca18"
+    },
+    {
+      "index": 127,
+      "camera": "20210902_Au_330kX_2660e_0p1596s_02",
+      "top": 3584,
+      "left": 1024,
+      "packed_mask_sha256": "d66bff8eb0ecbcc91937953da3986c9cc93579599b5e75f2848cd736836779de"
+    }
+  ]
+}
