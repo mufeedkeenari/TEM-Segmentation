@@ -11,7 +11,7 @@ def get_train_transforms(crop_size: int = 256) -> A.Compose:
         A.HorizontalFlip(p=0.5),
         A.VerticalFlip(p=0.5),
         A.RandomRotate90(p=0.5),
-        # A.ToFloat normalizes the numpy array by dividing by 255.0
+        # Preserve standardized floating intensities; scale uint8 input by 255.
         A.ToFloat(max_value=255.0),
         # ToTensorV2 converts to PyTorch standard (Channels, Height, Width)
         ToTensorV2()

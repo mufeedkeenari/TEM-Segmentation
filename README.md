@@ -6,15 +6,15 @@
 
 A computer vision pipeline for the automated segmentation of nanoparticles in High-Resolution Transmission Electron Microscopy (HRTEM) imagery.
 
-This project aims to bridge the gap between experimental materials characterization and high-throughput computational analysis by replacing manual, error-prone nanoparticle sizing with a robust Deep Learning architecture.
+The U-Net produces a binary foreground mask. The evaluation measures agreement with human annotations at the pixel, patch and source-micrograph levels.
 
 ## 🔬 Dataset & Data Engineering
 
 This engine is trained on the public, peer-reviewed [Lawrence Berkeley National Laboratory (LBNL) Segmented HRTEM Nanoparticle Dataset](https://doi.org/10.7941/D1SP93). It is currently optimized for the **Au 10nm 330kx** subset.
 
 **Engineering Highlights:**
-* **Lazy-Loading HDF5 Architecture:** Standard `.h5` file ingestion often causes system deadlocks when combined with PyTorch's `DataLoader` multiprocessing. This pipeline utilizes a strictly typed, dual-file lazy-loading `Dataset` class to dynamically stream tensors into memory, ensuring thread safety and scalable training.
-* **Geometric Augmentation:** TEM data is orientation-agnostic. The pipeline integrates `Albumentations` to inject real-time physical variance (random crops, rotations and flips), artificially expanding the dataset and preventing model overfitting.
+* **Lazy-Loading HDF5 Architecture:** The dataset opens the HDF5 image and mask stacks on first access and reads one indexed pair at a time.
+* **Geometric Augmentation:** Random crops, rotations by multiples of 90°, and flips transform each training image and its mask together.
 * **Automated Mathematical Verification:** Features a comprehensive `pytest` suite utilizing mocked HDF5 matrices to assert tensor geometries (`CxHxW`) and categorical normalizations before forward-pass execution.
 
 ## ️ Project Architecture
@@ -71,6 +71,8 @@ Patch 104 shows the cost of evaluating only the center. The labeled particle is 
 
 ## Transfer to other conditions
 
+At 205 k× and 260 k×, the same checkpoint produced false positives in 14/15 and 14/27 blank fields, respectively. Pooled Dice on these 5 nm Au fields was 0.388 and 0.554. Particle size and acquisition conditions differed from the historical Au data, and dose and foreground prevalence differed between the transfer sets. [Au magnification comparison and reproduction](reports/au_magnification/README.md)
+
 At the original threshold, the Au checkpoint recovered 4.16% of labeled particle pixels across 44 prespecified CdSe fields. Material, particle diameter, acquisition session and preprocessing changed together. The source check verified every image and mask against the original camera files. [CdSe transfer results and reproduction](reports/cdse_transfer/README.md)
 
 ## 🔄 Reproducing the Results
@@ -91,11 +93,11 @@ pip install -r requirements.txt
 # - au_10nm_images.h5
 # - au_10nm_labels.h5
 
-# Run the training pipeline
-python -m src.engine.train
+# Train a new checkpoint with source-micrograph-disjoint validation
+python -m src.engine.train --camera-manifest reports/au_camera_groups/camera_manifest.json --split-seed 42 --checkpoint data/processed/grouped.pth
 ```
 
-The training loop monitors mean per-patch validation BCE + Dice loss on deterministic center crops. It halves Adam's learning rate after four consecutive non-improving epochs and stops after ten. The inference-compatible checkpoint contains the earliest epoch achieving the lowest validation loss. A new camera-disjoint run can use `python -m src.engine.train --camera-manifest reports/au_camera_groups/camera_manifest.json --split-seed 42 --checkpoint data/processed/grouped.pth`. Seed 42 assigns 95 patches from 12 source micrographs to training and 33 from three other micrographs to validation. The checkpoint-specific split sidecar preserves the membership. Other controls include `--raw-dir`, `--checkpoint`, `--epochs`, `--lr-factor`, `--lr-patience` and `--early-stopping-patience`.
+The training loop monitors mean per-patch validation BCE + Dice loss on deterministic center crops. It halves Adam's learning rate after four consecutive non-improving epochs and stops after ten. The inference-compatible checkpoint contains the earliest epoch achieving the lowest validation loss. Seed 42 assigns 95 patches from 12 source micrographs to training and 33 from three other micrographs to validation. The checkpoint-specific split sidecar preserves the membership. Other controls include `--raw-dir`, `--checkpoint`, `--epochs`, `--lr-factor`, `--lr-patience` and `--early-stopping-patience`.
 
 ### Running inference and evaluation
 
@@ -147,7 +149,8 @@ jupyter notebook notebooks/01_eda.ipynb
 * [x] **Phase 6:** Evaluate masks on all pixels of the historical validation patches.
 * [x] **Phase 7:** Audit the historical threshold on the available blank centers and full patches.
 * [x] **Phase 8:** Implement environment-aware configuration for local/cloud parallel workflow.
-* [ ] **Phase 9:** Extend to multi-material datasets and variable magnification TEM images.
+* [x] **Phase 9 evaluation:** Test the frozen checkpoint on a second material and two additional magnifications.
+* [ ] **Phase 9 training:** Train and validate a joint multi-condition model with acquisition-separated evaluation.
 * [x] **Phase 10:** Schedule the learning rate, stop on a validation plateau and restore the best checkpoint.
 
 ## 🛠️ Technical Details

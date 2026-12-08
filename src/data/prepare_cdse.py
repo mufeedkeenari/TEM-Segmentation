@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 import h5py
-import numpy as np
+from src.data.camera_fields import standardized_fields
 
 SOURCE = "https://data.materialsdatafacility.org/foundry/hrtem_nanoparticles_generalization_v1.1/CdSe_on_UTC.h5"
 SOURCE_DOI = "10.18126/z4mr-xwk5"
@@ -48,21 +48,15 @@ def prepare(source, destination):
                 rows = csv.writer(f)
                 rows.writerow(["index", "camera_key", "top", "left"])
                 for key in ids:
-                    frame = src["image"][key][:].astype(np.float32)
+                    frame = src["image"][key][:]
                     mask = src["label"][key]
                     if frame.shape != (4096, 4096) or mask.shape != frame.shape:
                         raise ValueError(f"Unexpected camera geometry for {key}")
-                    center = frame.mean(dtype=np.float64)
-                    scale = frame.std(dtype=np.float64)
-                    if not np.isfinite(scale) or scale <= 0:
-                        raise ValueError(f"Invalid contrast in {key}")
-                    for y in (768, 2816):
-                        for x in (768, 2816):
-                            region = np.s_[y : y + 512, x : x + 512]
-                            images[index] = (frame[region] - center) / scale
-                            labels[index] = mask[region]
-                            rows.writerow([index, key, y, x])
-                            index += 1
+                    for y, x, region, field in standardized_fields(frame, key):
+                        images[index] = field
+                        labels[index] = mask[region]
+                        rows.writerow([index, key, y, x])
+                        index += 1
         info = dict(
             source=SOURCE,
             doi=SOURCE_DOI,

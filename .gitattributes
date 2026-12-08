@@ -1,2 +1,6 @@
 # Exclude notebooks from repository language statistics
 notebooks/*.ipynb linguist-vendored
+# Keep recorded audit files byte-identical to the hashes in the run manifests.
+reports/**/*.csv -text
+reports/**/*.json -text
+reports/*.json -text
