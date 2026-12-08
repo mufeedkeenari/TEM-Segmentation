@@ -4,17 +4,17 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C.svg)](https://pytorch.org/)
 [![Materials Informatics](https://img.shields.io/badge/Domain-Materials_Informatics-8A2BE2.svg)]()
 
-A production-grade Computer Vision pipeline for the automated segmentation of nanoparticles in High-Resolution Transmission Electron Microscopy (HRTEM) imagery. 
+A computer vision pipeline for the automated segmentation of nanoparticles in High-Resolution Transmission Electron Microscopy (HRTEM) imagery.
 
 This project aims to bridge the gap between experimental materials characterization and high-throughput computational analysis by replacing manual, error-prone nanoparticle sizing with a robust Deep Learning architecture.
 
 ## 🔬 Dataset & Data Engineering
 
-This engine is trained on the public, peer-reviewed [Lawrence Berkeley National Laboratory (LBNL) Segmented HRTEM Nanoparticle Dataset](https://datadryad.org/). It is currently optimized for the **Au 10nm 330kx** subset.
+This engine is trained on the public, peer-reviewed [Lawrence Berkeley National Laboratory (LBNL) Segmented HRTEM Nanoparticle Dataset](https://doi.org/10.7941/D1SP93). It is currently optimized for the **Au 10nm 330kx** subset.
 
 **Engineering Highlights:**
 * **Lazy-Loading HDF5 Architecture:** Standard `.h5` file ingestion often causes system deadlocks when combined with PyTorch's `DataLoader` multiprocessing. This pipeline utilizes a strictly typed, dual-file lazy-loading `Dataset` class to dynamically stream tensors into memory, ensuring thread safety and scalable training.
-* **Geometric Augmentation:** TEM data is orientation-agnostic. The pipeline integrates `Albumentations` to inject real-time physical variance (rotations, flips, scaling), artificially expanding the dataset and preventing model overfitting.
+* **Geometric Augmentation:** TEM data is orientation-agnostic. The pipeline integrates `Albumentations` to inject real-time physical variance (random crops, rotations and flips), artificially expanding the dataset and preventing model overfitting.
 * **Automated Mathematical Verification:** Features a comprehensive `pytest` suite utilizing mocked HDF5 matrices to assert tensor geometries (`CxHxW`) and categorical normalizations before forward-pass execution.
 
 ## ️ Project Architecture
@@ -38,7 +38,7 @@ TEM-Segmentation/
 │   │   └── train.py       # Training loop with validation metrics
 │   └── inference/
 │       └── predict.py     # High-throughput inference script
-├── asset/                 # Curated validation result images
+├── assets/                # Historical center-crop examples
 ├── tests/
 │   ├── test_dataset.py    # Pytest sanity checks for tensor bounds
 │   └── test_unet.py       # Architecture validation tests
@@ -49,35 +49,33 @@ TEM-Segmentation/
 
 ## 📊 Validation Results
 
-After 100 epochs of GPU-accelerated training with an 80/20 train-validation split, the U-Net demonstrates strong generalization on held-out validation data (images 102-127, which were never seen during training).
+The original checkpoint was evaluated at the recorded probability threshold of 0.80 on the last 26 Au 10 nm, 330 k× HDF5 patches (indices 102–127). Each input is 512 × 512 pixels. The debug workflow displays only the central 256 × 256 tile. The full-patch evaluator keeps the native sampling and blends overlapping tile probabilities before thresholding. [Dryad dataset](https://doi.org/10.7941/D1SP93)
 
-### Zero False Positives on Blank Backgrounds
+| Evaluated region | Pixels | Pooled Dice | Pooled IoU | Precision | Recall | Mean Dice on positive patches |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Historical center crops | 1,703,936 | 0.9545 | 0.9130 | 0.9897 | 0.9218 | 0.8038 (17 patches) |
+| Whole HDF5 patches | 6,815,744 | 0.9457 | 0.8970 | 0.9892 | 0.9058 | 0.8829 (26 patches) |
 
-A critical failure mode in nanoparticle segmentation is hallucinating particles on empty backgrounds. The model correctly identifies blank TEM regions with maximum confidence scores below 0.04 (well below the 0.80 threshold), producing **zero false positives** on validation images with no nanoparticles.
+The nine blank centers produced zero predicted foreground pixels. Every full patch contained labeled particles, so this sample cannot estimate the false-positive rate on blank full patches. Individual full-patch Dice ranged from 0.3084 to 0.9823. Patch 104 contained 14,826 labeled foreground pixels and the model recovered 2,703.
 
-![Blank Validation Image](assets/validation_blank_no_false_positives.png)
-*Figure 1: Validation image with no nanoparticles (Ground Truth: 0.0% coverage). Model prediction: completely blank, demonstrating calibrated confidence on empty backgrounds.*
+Pooled Dice weights pixels through aggregate confusion counts. The patch mean gives equal weight to every patch containing annotated foreground. An empty prediction on a blank reference is omitted from the Dice mean and counted in the blank-background audit. These are semantic mask metrics. Exact mask matching against the original camera annotations identified five validation patches from source micrograph 09, which also supplied training patches (pooled Dice 0.9284). The other 21 came from source micrographs 02 and 15, absent from training (pooled Dice 0.9484). All three micrographs came from the same acquisition session. [Camera-group audit](reports/au_camera_groups/historical_overlap.json) No uncertainty calibration or particle-size benchmark was performed.
 
-### Accurate Segmentation on Dense Nanoparticle Regions
+[Full-patch metrics](reports/au_10nm_330kx/metrics.json) · [Per-patch confusion counts](reports/au_10nm_330kx/frames.csv) · [Center-crop comparison](reports/au_10nm_330kx_center/metrics.json)
 
-On validation images containing dense nanoparticle clusters, the model achieves precise segmentation with probability means closely matching ground truth coverage fractions.
+Patch 104 shows the cost of evaluating only the center. The labeled particle is at the bottom edge, outside the dashed historical crop. Yellow pixels were missed by the frozen model. [Reproduce the figure](examples/show_patch_errors.py) · [Source data](https://doi.org/10.7941/D1SP93)
 
-![Dense Validation Image](assets/validation_dense_perfect_segmentation.png)
-*Figure 2: Validation image with dense nanoparticles (Ground Truth: 43.6% coverage, Model Probability Mean: 43.7%). The prediction closely matches the human-annotated mask.*
+![Measured Au patch and full-patch error map](assets/au_patch_104_errors.jpg)
 
-**Quantitative Performance (Validation Set):**
-- **Average Validation Dice Score:** ~0.92-0.96 (varies by image complexity)
-- **False Positive Rate on Blank Images:** 0.00%
-- **Probability Calibration:** Model confidence means align with actual foreground fractions (±2%)
-- **Optimal Threshold:** 0.80 (tuned to minimize false positives while maintaining high recall)
+![Historical blank center crop](assets/validation_blank_no_false_positives.png)
+![Historical dense center crop](assets/validation_dense_perfect_segmentation.png)
 
-*Note: These results were obtained using a threshold of 0.80. The threshold is a tradeoff parameter that converts probability maps into binary masks. Lower thresholds produce more foreground pixels (higher recall, more false positives), while higher thresholds produce fewer foreground pixels (lower recall, fewer false positives).*
+## Transfer to other conditions
+
+At the original threshold, the Au checkpoint recovered 4.16% of labeled particle pixels across 44 prespecified CdSe fields. Material, particle diameter, acquisition session and preprocessing changed together. The source check verified every image and mask against the original camera files. [CdSe transfer results and reproduction](reports/cdse_transfer/README.md)
 
 ## 🔄 Reproducing the Results
 
-This repository is designed for full reproducibility. The trained model weights (`unet_tem_weights.pth`) are intentionally excluded from version control to keep the repository lightweight and focus on the reproducible pipeline.
-
-The pipeline is designed to run on any PyTorch-compatible hardware. The `src/config.py` file automatically detects whether the code is running locally or on a cloud environment (like Kaggle or Colab) and adjusts file paths accordingly.
+The reports identify the original local checkpoint and both Dryad HDF5 files by SHA-256. Reproduce the recorded scores with those exact bytes. Fresh training runs produce separate checkpoints. Model weights and raw arrays are excluded from version control.
 
 ### Setup and Training
 
@@ -97,13 +95,19 @@ pip install -r requirements.txt
 python -m src.engine.train
 ```
 
-### Running Inference
+The training loop monitors mean per-patch validation BCE + Dice loss on deterministic center crops. It halves Adam's learning rate after four consecutive non-improving epochs and stops after ten. The inference-compatible checkpoint contains the earliest epoch achieving the lowest validation loss. A new camera-disjoint run can use `python -m src.engine.train --camera-manifest reports/au_camera_groups/camera_manifest.json --split-seed 42 --checkpoint data/processed/grouped.pth`. Seed 42 assigns 95 patches from 12 source micrographs to training and 33 from three other micrographs to validation. The checkpoint-specific split sidecar preserves the membership. Other controls include `--raw-dir`, `--checkpoint`, `--epochs`, `--lr-factor`, `--lr-patience` and `--early-stopping-patience`.
 
-Once the weights are generated in `data/processed/`, you can run the inference script to generate debug visualizations on the validation set:
+### Running inference and evaluation
+
+With the HDF5 pair in `data/raw` and the historical checkpoint in `data/processed`, run:
 
 ```bash
-python -m src.inference.predict
+python -m src.inference.evaluate --images data/raw/au_10nm_images.h5 --masks data/raw/au_10nm_labels.h5 --weights data/processed/unet_tem_weights.pth --start 102 --stop 128 --threads 4 --output data/processed/full-patch-audit
 ```
+
+The evaluator uses 256-pixel tiles with a 64-pixel requested overlap, anchors the last tile to each far edge, and weights central pixels more heavily where tiles overlap. Inputs smaller than a tile receive edge padding, removed after blending. Tile inputs use the same intensity transform as training. Use `--save-masks` for native-size binary PNGs, `--center-only` for the historical crop, or `--image-key` and `--mask-key` to select named HDF5 datasets. The report records all confusion counts, tensor stack dimensions, threshold, software versions and input hashes. With a training split sidecar beside the checkpoint, omitting both range options evaluates its recorded validation indices. Supply `--split-manifest PATH` to locate a moved sidecar. For an external stack, select its range explicitly (e.g., `--start 0` for the entire stack). Use a fresh output directory for each evaluation.
+
+`python -m src.inference.predict` still produces the original center-crop debug figures.
 
 ## 🚀 Getting Started
 
@@ -140,11 +144,11 @@ jupyter notebook notebooks/01_eda.ipynb
 * [x] **Phase 3:** Integrate CV augmentation and perform EDA mask alignment.
 * [x] **Phase 4:** Construct PyTorch U-Net architecture.
 * [x] **Phase 5:** Implement custom BCE+Dice loss functions and training loops with validation metrics.
-* [x] **Phase 6:** Export inference engine and validate on held-out TEM micrographs.
-* [x] **Phase 7:** Optimize threshold selection and eliminate false positives on blank backgrounds.
+* [x] **Phase 6:** Evaluate masks on all pixels of the historical validation patches.
+* [x] **Phase 7:** Audit the historical threshold on the available blank centers and full patches.
 * [x] **Phase 8:** Implement environment-aware configuration for local/cloud parallel workflow.
 * [ ] **Phase 9:** Extend to multi-material datasets and variable magnification TEM images.
-* [ ] **Phase 10:** Implement learning rate scheduling and early stopping for improved convergence.
+* [x] **Phase 10:** Schedule the learning rate, stop on a validation plateau and restore the best checkpoint.
 
 ## 🛠️ Technical Details
 
@@ -163,11 +167,7 @@ The threshold parameter (currently set to 0.80) converts probability maps into b
 - If probability > threshold, the pixel is classified as foreground (nanoparticle).
 - If probability ≤ threshold, the pixel is classified as background.
 
-The optimal threshold balances precision (avoiding false positives) and recall (detecting true nanoparticles). This project uses a high threshold (0.80) to prioritize precision, as false positives on blank backgrounds are particularly problematic in materials science applications.
-
-### Validation Strategy
-
-The dataset is split 80/20 into training and validation sets. The model is trained on the training set and evaluated on the validation set after each epoch. This ensures the reported metrics reflect the model's ability to generalize to unseen data, not just memorize the training set.
+The recorded runs use the historical threshold of 0.80. Threshold selection on a different acquisition condition requires a separate calibration set.
 
 ## 📄 License
 
