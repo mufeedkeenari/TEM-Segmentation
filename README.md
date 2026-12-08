@@ -174,7 +174,11 @@ The recorded runs use the historical threshold of 0.80. Threshold selection on a
 
 ## 📄 License
 
-This project is for educational and research purposes. The LBNL dataset is publicly available under its original license.
+The repository owner's original software and documentation are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Use of that material outside the permitted purposes requires separate permission from the owner.
+
+Copies previously distributed under the [BSD-2-Clause license](licenses/BSD-2-Clause.txt) retain those terms. [Previous revision](https://github.com/mufeedkeenari/TEM-Segmentation/tree/27fed6bcd4cd08a7aca22c6bf8368fbb2827904e)
+
+The source micrographs and segmentation masks are from Katherine Sytwu, Luis Rangel DaCosta and Mary Scott's Dryad dataset, released under CC0 1.0. [Dataset and terms](https://doi.org/10.7941/D1SP93)
 
 ## 🤝 Contributing
 
