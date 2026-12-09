@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "split_rule": "For each transfer condition permute sorted camera keys with NumPy default_rng(42), assign test then validation then training. No outcome stratification.",
+  "split_counts": {
+    "au5_205kx": {
+      "cameras": 6,
+      "test": 2,
+      "validation": 1,
+      "train": 3
+    },
+    "au5_260kx": {
+      "cameras": 9,
+      "test": 3,
+      "validation": 2,
+      "train": 4
+    },
+    "cdse_330kx": {
+      "cameras": 11,
+      "test": 3,
+      "validation": 2,
+      "train": 6
+    }
+  },
+  "source_dois": {
+    "au10": "10.7941/D1SP93",
+    "au5_and_cdse": "10.18126/z4mr-xwk5"
+  },
+  "source_hashes": {
+    "au10_sha256": {
+      "images": "25caee03c9c729a7b58ef5e78c5ecc0a558c5141e717030d53fd302f28dfd32d",
+      "masks": "0a2720fb3fa29b23a3f4e182cdd234d5be7efc1d9745d0915cffa6964a3c6b11"
+    },
+    "au10_camera_manifest_sha256": "3c90d0571a515c2d122e3ab865b585a687a83b9cc9e51a7df18725ae48619980",
+    "cdse_sha512": "b5f8bd0e0951e02c9822cc56f1f0d55ee2a67bdcebb76c829ee6040f8e0065f10cc73effb80f48f48fe2c5cded4c7e527a49aea74901bb60649f26b583a8f729",
+    "au5_camera_digest_manifest_sha256": "4a4a406d824dcb752d07d8ccfda20f278f1c750b464e5ed3cf47ea695c469e93"
+  },
+  "fields_per_transfer_camera": 16,
+  "top_left_axis_offsets": [
+    256,
+    1280,
+    2304,
+    3328
+  ],
+  "sampled_area_fraction": 0.25,
+  "intensity": "Transfer cameras use whole-camera mean and population SD before sampling. Au10 patches preserve Dryad intensities converted to float32.",
+  "retention": "Camera suffix 02 and 15 from the original Au10 session; those cameras appeared in historical validation. All 21 matching patches reserved for retention only.",
+  "field_count": 544,
+  "camera_count": 41,
+  "sha256": {
+    "cameras.csv": "0d9fe11529d9a253a781cb0a0d0a64b8232af06bcaa1e59ffe65679056c72b67",
+    "fields.csv": "ca52a0b8ddbc66cb6ef672c733b50fcf99986a0952cbf3946338dac2f81c27ad",
+    "fields.h5": "6d6d356453e11fdcd16e094e9ec6bdc1d92054485afb344ae4ca54eb0fe08638"
+  }
+}
