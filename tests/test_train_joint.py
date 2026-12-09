@@ -100,3 +100,17 @@ def test_normal_entry_point_reloads_first_best_and_ignores_test_pixels(
     state = torch.load(dest / "weights.pth", weights_only=True)
     assert state["weight"].item() > 1
     assert report["sha256"]["weights.pth"] == joint.hash_file(dest / "weights.pth")
+
+
+def test_validation_covers_each_field_and_both_diagonals():
+    h, w = np.indices((512, 512))
+    image = np.broadcast_to((h * 512 + w).astype(np.float32), (16, 512, 512))
+    label = np.broadcast_to(np.uint8(1), image.shape)
+    groups = {"au5_260kx": {"acquisition": list(range(16))}}
+    batches, selected = joint.validation_batches(image, label, groups)
+    assert selected["au5_260kx"] == list(range(16))
+    first, _ = batches["au5_260kx"][0]
+    np.testing.assert_equal(
+        first[:, 0, 0, 0].numpy(),
+        [64 * 512 + 64, 320 * 512 + 320, 64 * 512 + 320, 320 * 512 + 64],
+    )

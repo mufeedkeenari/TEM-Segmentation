@@ -214,8 +214,9 @@ def prepare(au5, cdse, au10_images, au10_masks, destination):
             camera_count=len(cameras),
             sha256={p.name: hash_file(p) for p in sorted(stage.iterdir())},
         )
+        # Keep the exact bytes bound by the original run on every platform.
         (stage / "provenance.json").write_text(
-            json.dumps(provenance, indent=2) + "\n", encoding="utf8"
+            json.dumps(provenance, indent=2) + "\n", encoding="utf8", newline="\r\n"
         )
         stage.rename(destination)
     return provenance

@@ -1,0 +1,9 @@
+# October Au acquisition holdout protocol
+
+The transfer test uses every MDF Au_on_UTC record dated 6 October 2021 with material Au, nominal diameter 5 nm, support UT Carbon and magnification 260,000. The catalogue contains ten qualifying camera keys, 0199 through 0208 inclusive. All report a dose of 450 e/Å², sampling of 0.026 nm/pixel, 300 kV and 0.1596 s exposure. The August 5 nm Au data share this nominal material, size and magnification. None of the October frames enter fitting, validation or model selection.
+
+For each of the ten full 4096 × 4096 camera frames, convert intensities to float32, subtract its whole-frame mean and divide by its population SD, both accumulated in float64. Evaluate four native 512 × 512 fields in ascending camera-key and row-major order at top and left in {768, 2816}. This samples 1/16 of each frame. Keep all 40 fields regardless of foreground coverage. The design uses the same geometric coverage and preprocessing as the earlier frozen-checkpoint transfer audit.
+
+Evaluate the historical Au10 checkpoint (SHA-256 `39c2fadd371a39f07c88f47dbc6a132f3d1174097be19665cb6bb715c64bc023`) and the validation-selected joint checkpoint on identical pixels at threshold 0.80, using 256-pixel tiles, 64-pixel overlap and triangular blending. Report confusion counts, pooled Dice, IoU, precision and recall, positive-field Dice and false positives on blank fields, with per-camera counts for both checkpoints. Report the direction of change in pooled Dice even if it worsens. Missing denominators remain undefined. This is a separate retrospective replication on one acquisition session and a fixed fraction of each camera frame.
+
+The session, inclusion criteria, field positions, threshold and metrics were fixed from camera metadata before computing segmentation scores on these frames. [Source collection](https://doi.org/10.18126/z4mr-xwk5)
