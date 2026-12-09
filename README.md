@@ -10,7 +10,7 @@ The U-Net produces a binary foreground mask. The evaluation measures agreement w
 
 ## 🔬 Dataset & Data Engineering
 
-This engine is trained on the public, peer-reviewed [Lawrence Berkeley National Laboratory (LBNL) Segmented HRTEM Nanoparticle Dataset](https://doi.org/10.7941/D1SP93). It is currently optimized for the **Au 10nm 330kx** subset.
+The original checkpoint was trained on 10 nm Au at 330 k×. The joint checkpoint adds 5 nm Au at 205 and 260 k× and 5 nm CdSe at 330 k×. The source data contain measured HRTEM images with human particle masks. [LBNL dataset](https://doi.org/10.7941/D1SP93) · [Multi-condition training and comparison](reports/joint_training/README.md)
 
 **Engineering Highlights:**
 * **Lazy-Loading HDF5 Architecture:** The dataset opens the HDF5 image and mask stacks on first access and reads one indexed pair at a time.
