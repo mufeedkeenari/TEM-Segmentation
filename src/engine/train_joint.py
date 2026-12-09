@@ -103,19 +103,16 @@ def tensors(samples):
 
 
 def validation_batches(images, masks, groups):
-    """Cache four fixed 128-pixel quadrant centers on up to eight fields per camera."""
+    """Use two opposing quadrant centers per field and alternate diagonals by index."""
     batches, selected = {}, {}
     for condition, cameras in sorted(groups.items()):
         samples, indices = [], []
         for key, members in sorted(cameras.items()):
-            members = sorted(members)
-            chosen = np.linspace(0, len(members) - 1, min(8, len(members)), dtype=int)
-            for j in chosen:
-                i = members[j]
+            for i in sorted(members):
                 indices.append(i)
-                for y in (64, 320):
-                    for x in (64, 320):
-                        samples.append(crop_pair(images, masks, i, y, x))
+                coords = ((64, 320), (320, 64)) if i % 2 else ((64, 64), (320, 320))
+                for y, x in coords:
+                    samples.append(crop_pair(images, masks, i, y, x))
         batches[condition] = [
             tensors(samples[i : i + 4]) for i in range(0, len(samples), 4)
         ]
@@ -260,7 +257,7 @@ def run(fields_dir, initial, destination, threads=4):
             sample_counts=dict(samples),
             sampled_crops_with_1pct_foreground=dict(positives),
             unique_training_fields={k: len(v) for k, v in seen.items()},
-            validation_sampler="Four 128px native quadrant centers on up to eight evenly spaced fields per camera.",
+            validation_sampler="Two 128px opposing quadrant centers per field on every validation camera; alternate diagonals by global index.",
             validation_indices=validation_ids,
             baseline_condition_dice=baseline,
             baseline_macro_dice=macro,
