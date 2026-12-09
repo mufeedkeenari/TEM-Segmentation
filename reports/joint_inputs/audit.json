@@ -1,0 +1,151 @@
+{
+  "field_count": 544,
+  "historical_field_overlap": {
+    "compared_rectangle_pairs": {
+      "train": 832,
+      "test": 512,
+      "validation": 320
+    },
+    "overlapping_pixels": {
+      "train": 0,
+      "test": 0,
+      "validation": 0
+    }
+  },
+  "verified_images": 544,
+  "verified_masks": 544,
+  "duplicate_image_fields": 0,
+  "duplicate_image_fields_across_roles": 0,
+  "duplicate_full_transfer_frames": 0,
+  "source_check": "Verified every stored field against source coordinates, whole-frame standardization or original Au10 intensity, and binary label pixels.",
+  "maximum_unshifted_full_camera_mask_iou_across_roles": {
+    "au5_205kx": {
+      "first": "0004",
+      "first_split": "train",
+      "second": "0005",
+      "second_split": "validation",
+      "iou": 0.10001789889745072
+    },
+    "au5_260kx": {
+      "first": "0008",
+      "first_split": "validation",
+      "second": "0012",
+      "second_split": "train",
+      "iou": 0.08524540061957926
+    },
+    "cdse_330kx": {
+      "first": "0000",
+      "first_split": "test",
+      "second": "0002",
+      "second_split": "train",
+      "iou": 0.14480313484483834
+    }
+  },
+  "overlap_scope": "Native-coordinate mask overlap within condition. Translation, rotation, sample identity and specimen independence are outside this check.",
+  "per_condition": [
+    {
+      "condition": "au10_330kx",
+      "split": "retention",
+      "cameras": 2,
+      "fields": 21,
+      "positive_fields": 21,
+      "positive_cameras": 2,
+      "foreground_pixels": 1670599
+    },
+    {
+      "condition": "au10_330kx",
+      "split": "train",
+      "cameras": 13,
+      "fields": 107,
+      "positive_fields": 107,
+      "positive_cameras": 13,
+      "foreground_pixels": 5665084
+    },
+    {
+      "condition": "au5_205kx",
+      "split": "test",
+      "cameras": 2,
+      "fields": 32,
+      "positive_fields": 7,
+      "positive_cameras": 2,
+      "foreground_pixels": 80797
+    },
+    {
+      "condition": "au5_205kx",
+      "split": "train",
+      "cameras": 3,
+      "fields": 48,
+      "positive_fields": 14,
+      "positive_cameras": 3,
+      "foreground_pixels": 720833
+    },
+    {
+      "condition": "au5_205kx",
+      "split": "validation",
+      "cameras": 1,
+      "fields": 16,
+      "positive_fields": 10,
+      "positive_cameras": 1,
+      "foreground_pixels": 258145
+    },
+    {
+      "condition": "au5_260kx",
+      "split": "test",
+      "cameras": 3,
+      "fields": 48,
+      "positive_fields": 2,
+      "positive_cameras": 2,
+      "foreground_pixels": 19946
+    },
+    {
+      "condition": "au5_260kx",
+      "split": "train",
+      "cameras": 4,
+      "fields": 64,
+      "positive_fields": 17,
+      "positive_cameras": 4,
+      "foreground_pixels": 869806
+    },
+    {
+      "condition": "au5_260kx",
+      "split": "validation",
+      "cameras": 2,
+      "fields": 32,
+      "positive_fields": 6,
+      "positive_cameras": 2,
+      "foreground_pixels": 94221
+    },
+    {
+      "condition": "cdse_330kx",
+      "split": "test",
+      "cameras": 3,
+      "fields": 48,
+      "positive_fields": 28,
+      "positive_cameras": 3,
+      "foreground_pixels": 1786913
+    },
+    {
+      "condition": "cdse_330kx",
+      "split": "train",
+      "cameras": 6,
+      "fields": 96,
+      "positive_fields": 59,
+      "positive_cameras": 6,
+      "foreground_pixels": 3566752
+    },
+    {
+      "condition": "cdse_330kx",
+      "split": "validation",
+      "cameras": 2,
+      "fields": 32,
+      "positive_fields": 10,
+      "positive_cameras": 2,
+      "foreground_pixels": 476553
+    }
+  ],
+  "input_sha256": {
+    "cameras.csv": "0d9fe11529d9a253a781cb0a0d0a64b8232af06bcaa1e59ffe65679056c72b67",
+    "fields.csv": "ca52a0b8ddbc66cb6ef672c733b50fcf99986a0952cbf3946338dac2f81c27ad",
+    "fields.h5": "6d6d356453e11fdcd16e094e9ec6bdc1d92054485afb344ae4ca54eb0fe08638"
+  }
+}
