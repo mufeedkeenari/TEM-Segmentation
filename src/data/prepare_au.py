@@ -1,4 +1,4 @@
-"""Prepare the 5 nm Au, 205 kx and 260 kx transfer check from the MDF camera collection."""
+"""Prepare fixed native fields from the August or October 5 nm Au acquisitions."""
 
 import argparse
 import csv
@@ -15,8 +15,6 @@ from src.data.camera_fields import standardized_fields
 SOURCE = "https://data.materialsdatafacility.org/foundry/hrtem_nanoparticles_generalization_v1.1/Au_on_UTC.h5"
 SOURCE_DOI = "10.18126/z4mr-xwk5"
 MAGNIFICATIONS = (205000, 260000)
-
-
 SESSIONS = ("august-transfer", "october-holdout")
 
 

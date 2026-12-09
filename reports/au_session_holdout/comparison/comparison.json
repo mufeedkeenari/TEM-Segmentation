@@ -1,0 +1,74 @@
+{
+  "fields_sha256": "79f6a26e3fa54badc9f512c5a911035288add3693acd70ae2227ee55965bbd14",
+  "training_sha256": "e4dbe3a89950c391a971088e2660084a1fefb1f259970c45ff87b28c8049d76b",
+  "cameras": 10,
+  "dose_e_per_A2": 450,
+  "results": {
+    "original": {
+      "patches": 40,
+      "pixels": 10485760,
+      "pixel_counts": {
+        "tp": 648990,
+        "fp": 316327,
+        "fn": 121071,
+        "tn": 9399372
+      },
+      "pooled": {
+        "dice": 0.7479523193217846,
+        "iou": 0.597383255337872,
+        "precision": 0.6723076460893157,
+        "recall": 0.8427773903625817
+      },
+      "positive_patches": 28,
+      "mean_positive_patch_dice": 0.7081610913603168,
+      "blank_patches": 12,
+      "blank_patches_with_false_positives": 6,
+      "blank_patch_fp_pixels": 100781,
+      "blank_pixel_fp_rate": 0.03203741709391276
+    },
+    "joint": {
+      "patches": 40,
+      "pixels": 10485760,
+      "pixel_counts": {
+        "tp": 659340,
+        "fp": 514340,
+        "fn": 110721,
+        "tn": 9201359
+      },
+      "pooled": {
+        "dice": 0.6784237200326587,
+        "iou": 0.5133443527371904,
+        "precision": 0.5617715220503033,
+        "recall": 0.856217884037758
+      },
+      "positive_patches": 28,
+      "mean_positive_patch_dice": 0.6990004676249704,
+      "blank_patches": 12,
+      "blank_patches_with_false_positives": 9,
+      "blank_patch_fp_pixels": 165509,
+      "blank_pixel_fp_rate": 0.05261389414469401
+    }
+  },
+  "joint_minus_original_pooled": {
+    "dice": -0.06952859928912591,
+    "iou": -0.08403890260068159,
+    "precision": -0.11053612403901236,
+    "recall": 0.013440493675176302
+  },
+  "joint_minus_original_camera_dice": {
+    "0199": -0.10339802467938994,
+    "0200": 0.05536079105832947,
+    "0201": -0.0177554272319016,
+    "0202": -0.06651674159370724,
+    "0203": -0.10606678706721406,
+    "0204": -0.12036654690135207,
+    "0205": -0.04909889279472657,
+    "0206": -0.09212383655843456,
+    "0207": -0.024237957051229775,
+    "0208": -0.09467427565972464
+  },
+  "cameras_improved": 1,
+  "cameras_unchanged": 0,
+  "cameras_declined": 9,
+  "cameras_undefined": 0
+}
