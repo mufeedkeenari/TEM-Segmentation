@@ -1,0 +1,203 @@
+{
+  "sha256": {
+    "fields.csv": "ca52a0b8ddbc66cb6ef672c733b50fcf99986a0952cbf3946338dac2f81c27ad",
+    "fields.h5": "6d6d356453e11fdcd16e094e9ec6bdc1d92054485afb344ae4ca54eb0fe08638",
+    "provenance.json": "d45db589e6f8fafd59a6d54fff60bee26f250c52c11cb35c3cd1f4d8b565e606",
+    "initial_weights": "39c2fadd371a39f07c88f47dbc6a132f3d1174097be19665cb6bb715c64bc023",
+    "code": "62f90210dec0234dc9c2fdd7ffe8911c0b82550b0488d460b893cc1a3be22324",
+    "weights.pth": "4287e54fb821035ac54c95089e69ee03fa26aabf51640f4f5be2535df830bd02"
+  },
+  "seed": 20261209,
+  "device": "cpu",
+  "threads": 4,
+  "torch_version": "2.12.0+cpu",
+  "numpy_version": "2.4.6",
+  "threshold": 0.8,
+  "learning_rate": 5e-05,
+  "optimizer": "Adam",
+  "epoch_count": 6,
+  "steps_per_epoch": 16,
+  "optimizer_updates": 96,
+  "crop_size": 128,
+  "trainable_parameters": 7699009,
+  "batch_normalization": "Frozen historical running statistics, trainable affine terms.",
+  "training_sampler": "One crop per condition per step. Uniform camera, field and origin. Alternate steps seek at least 1% foreground for up to 16 attempts. Joint D4 augmentation.",
+  "sample_counts": {
+    "au10_330kx": 96,
+    "au5_205kx": 96,
+    "au5_260kx": 96,
+    "cdse_330kx": 96
+  },
+  "sampled_crops_with_1pct_foreground": {
+    "au10_330kx": 69,
+    "au5_205kx": 50,
+    "au5_260kx": 48,
+    "cdse_330kx": 60
+  },
+  "unique_training_fields": {
+    "au10_330kx": 60,
+    "au5_205kx": 36,
+    "au5_260kx": 40,
+    "cdse_330kx": 56
+  },
+  "validation_sampler": "Two 128px opposing quadrant centers per field on every validation camera; alternate diagonals by global index.",
+  "validation_indices": {
+    "au5_205kx": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+    ],
+    "au5_260kx": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175
+    ],
+    "cdse_330kx": [
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415
+    ]
+  },
+  "baseline_condition_dice": {
+    "au5_205kx": 0.2693341066691686,
+    "au5_260kx": 0.12585826079134893,
+    "cdse_330kx": 0.2299637589098252
+  },
+  "baseline_macro_dice": 0.20838537545678093,
+  "selection": "Earliest maximum validation macro Dice across transfer conditions among fine-tuned epochs.",
+  "best_epoch": 4,
+  "best_validation_macro_dice": 0.34219904367378207,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.824970057234168,
+      "condition_dice": {
+        "au5_205kx": 0.37739011925042587,
+        "au5_260kx": 0.15142006063702043,
+        "cdse_330kx": 0.28538733270311956
+      },
+      "macro_dice": 0.27139917086352194
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7615491505712271,
+      "condition_dice": {
+        "au5_205kx": 0.4796448087431694,
+        "au5_260kx": 0.2756805593746317,
+        "cdse_330kx": 0.11110953602767107
+      },
+      "macro_dice": 0.2888116347151574
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6770873721688986,
+      "condition_dice": {
+        "au5_205kx": 0.40595150092040994,
+        "au5_260kx": 0.17849555046461163,
+        "cdse_330kx": 0.1863372811959001
+      },
+      "macro_dice": 0.2569281108603072
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6141950550954789,
+      "condition_dice": {
+        "au5_205kx": 0.30960653303637714,
+        "au5_260kx": 0.11935827453068833,
+        "cdse_330kx": 0.5976323234542807
+      },
+      "macro_dice": 0.34219904367378207
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.626636179164052,
+      "condition_dice": {
+        "au5_205kx": 0.42264380488917613,
+        "au5_260kx": 0.17920660804364721,
+        "cdse_330kx": 0.36962862142718256
+      },
+      "macro_dice": 0.32382634478666866
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.44906781055033207,
+      "condition_dice": {
+        "au5_205kx": 0.45056764002087046,
+        "au5_260kx": 0.19459922097430613,
+        "cdse_330kx": 0.1659925218575817
+      },
+      "macro_dice": 0.27038646095091945
+    }
+  ]
+}
