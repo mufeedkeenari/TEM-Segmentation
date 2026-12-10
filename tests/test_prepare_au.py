@@ -54,6 +54,23 @@ def test_au_transfer_selection_requires_all_expected_acquisitions(tmp_path):
         ds[1] = changed
         with pytest.raises(ValueError, match="selected camera acquisition"):
             selected_cameras(ds)
+        for i in range(10):
+            camera = ds[i]
+            camera["index"] = 199 + i
+            camera["values_block_0"] = [5.0, 0.026, 0.1596, 260000, 300]
+            camera["values_block_1"] = [450]
+            camera["values_block_2"][0] = b"10/06/21"
+            ds[i] = camera
+        october = selected_cameras(ds, "october-holdout")
+        assert [row["camera_key"] for row in october] == [
+            f"{i:04}" for i in range(199, 209)
+        ]
+        assert all(row["dose_e_per_A2"] == 450 for row in october)
+        wrong_support = ds[0]
+        wrong_support["values_block_2"][3] = b"UTC"
+        ds[0] = wrong_support
+        with pytest.raises(ValueError, match="selected camera acquisition"):
+            selected_cameras(ds, "october-holdout")
 
 
 def test_transfer_rejects_relabelled_camera_field_before_inference(tmp_path):

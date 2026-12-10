@@ -1,0 +1,348 @@
+{
+  "primary_test": {
+    "original": {
+      "fields": 128,
+      "cameras": 8,
+      "positive_cameras": 7,
+      "pixels": 33554432,
+      "positive_pixels": 1887656,
+      "tp": 112306,
+      "fp": 4532961,
+      "fn": 1775350,
+      "tn": 27133815,
+      "dice": 0.03438154712676087,
+      "iou": 0.017491465384090035,
+      "precision": 0.024176435929301802,
+      "recall": 0.059494950351123295,
+      "camera_macro_dice_positive_truth": 0.033293604341004694,
+      "blank_camera_fp_pixels": 580945,
+      "blank_camera_pixels": 4194304
+    },
+    "joint": {
+      "fields": 128,
+      "cameras": 8,
+      "positive_cameras": 7,
+      "pixels": 33554432,
+      "positive_pixels": 1887656,
+      "tp": 745446,
+      "fp": 4240211,
+      "fn": 1142210,
+      "tn": 27426565,
+      "dice": 0.21691024401187609,
+      "iou": 0.1216485279461842,
+      "precision": 0.1495181076435864,
+      "recall": 0.39490563958687386,
+      "camera_macro_dice_positive_truth": 0.24724249862975325,
+      "blank_camera_fp_pixels": 674601,
+      "blank_camera_pixels": 4194304
+    },
+    "joint_minus_original": {
+      "dice": 0.18252869688511522,
+      "iou": 0.10415706256209417,
+      "precision": 0.1253416717142846,
+      "recall": 0.33541068923575057,
+      "camera_macro_dice_positive_truth": 0.21394889428874855
+    }
+  },
+  "conditions": {
+    "au10_330kx": {
+      "original": {
+        "fields": 21,
+        "cameras": 2,
+        "positive_cameras": 2,
+        "pixels": 5505024,
+        "positive_pixels": 1670599,
+        "tp": 1522974,
+        "fp": 18082,
+        "fn": 147625,
+        "tn": 3816343,
+        "dice": 0.9484044830469026,
+        "iou": 0.9018719343677106,
+        "precision": 0.9882664873956559,
+        "recall": 0.9116334919391188,
+        "camera_macro_dice_positive_truth": 0.947631696362633,
+        "blank_camera_fp_pixels": 0,
+        "blank_camera_pixels": 0
+      },
+      "joint": {
+        "fields": 21,
+        "cameras": 2,
+        "positive_cameras": 2,
+        "pixels": 5505024,
+        "positive_pixels": 1670599,
+        "tp": 1571830,
+        "fp": 43020,
+        "fn": 98769,
+        "tn": 3791405,
+        "dice": 0.9568433416558894,
+        "iou": 0.9172575700899674,
+        "precision": 0.9733597547759854,
+        "recall": 0.9408780922291944,
+        "camera_macro_dice_positive_truth": 0.9565023527899932,
+        "blank_camera_fp_pixels": 0,
+        "blank_camera_pixels": 0
+      },
+      "joint_minus_original": {
+        "dice": 0.008438858608986743,
+        "iou": 0.015385635722256819,
+        "precision": -0.01490673261967057,
+        "recall": 0.029244600290075584,
+        "camera_macro_dice_positive_truth": 0.00887065642736018
+      }
+    },
+    "au5_205kx": {
+      "original": {
+        "fields": 32,
+        "cameras": 2,
+        "positive_cameras": 2,
+        "pixels": 8388608,
+        "positive_pixels": 80797,
+        "tp": 74266,
+        "fp": 2474180,
+        "fn": 6531,
+        "tn": 5833631,
+        "dice": 0.05649230596030873,
+        "iou": 0.029067189254541236,
+        "precision": 0.029141680851781832,
+        "recall": 0.9191677908833249,
+        "camera_macro_dice_positive_truth": 0.06285803707800566,
+        "blank_camera_fp_pixels": 0,
+        "blank_camera_pixels": 0
+      },
+      "joint": {
+        "fields": 32,
+        "cameras": 2,
+        "positive_cameras": 2,
+        "pixels": 8388608,
+        "positive_pixels": 80797,
+        "tp": 74307,
+        "fp": 1983116,
+        "fn": 6490,
+        "tn": 6324695,
+        "dice": 0.0695036058029576,
+        "iou": 0.036002971055466,
+        "precision": 0.03611653996285645,
+        "recall": 0.9196752354666634,
+        "camera_macro_dice_positive_truth": 0.0752790212024508,
+        "blank_camera_fp_pixels": 0,
+        "blank_camera_pixels": 0
+      },
+      "joint_minus_original": {
+        "dice": 0.013011299842648871,
+        "iou": 0.006935781800924766,
+        "precision": 0.006974859111074618,
+        "recall": 0.0005074445833385122,
+        "camera_macro_dice_positive_truth": 0.01242098412444513
+      }
+    },
+    "au5_260kx": {
+      "original": {
+        "fields": 48,
+        "cameras": 3,
+        "positive_cameras": 2,
+        "pixels": 12582912,
+        "positive_pixels": 19946,
+        "tp": 16916,
+        "fp": 2058402,
+        "fn": 3030,
+        "tn": 10504564,
+        "dice": 0.016146891274798784,
+        "iou": 0.008139156676360263,
+        "precision": 0.008151039985197448,
+        "recall": 0.8480898425749523,
+        "camera_macro_dice_positive_truth": 0.02226838230731778,
+        "blank_camera_fp_pixels": 580945,
+        "blank_camera_pixels": 4194304
+      },
+      "joint": {
+        "fields": 48,
+        "cameras": 3,
+        "positive_cameras": 2,
+        "pixels": 12582912,
+        "positive_pixels": 19946,
+        "tp": 16713,
+        "fp": 2161348,
+        "fn": 3233,
+        "tn": 10401618,
+        "dice": 0.015207412897229171,
+        "iou": 0.007661965787280394,
+        "precision": 0.00767333880915181,
+        "recall": 0.8379123633811291,
+        "camera_macro_dice_positive_truth": 0.02187525456516648,
+        "blank_camera_fp_pixels": 674601,
+        "blank_camera_pixels": 4194304
+      },
+      "joint_minus_original": {
+        "dice": -0.0009394783775696133,
+        "iou": -0.0004771908890798685,
+        "precision": -0.00047770117604563865,
+        "recall": -0.01017747919382328,
+        "camera_macro_dice_positive_truth": -0.0003931277421512988
+      }
+    },
+    "cdse_330kx": {
+      "original": {
+        "fields": 48,
+        "cameras": 3,
+        "positive_cameras": 3,
+        "pixels": 12582912,
+        "positive_pixels": 1786913,
+        "tp": 21124,
+        "fp": 379,
+        "fn": 1765789,
+        "tn": 10795620,
+        "dice": 0.023361881337037496,
+        "iou": 0.011818997679170499,
+        "precision": 0.9823745523880388,
+        "recall": 0.011821504460485766,
+        "camera_macro_dice_positive_truth": 0.020934130538795327,
+        "blank_camera_fp_pixels": 0,
+        "blank_camera_pixels": 0
+      },
+      "joint": {
+        "fields": 48,
+        "cameras": 3,
+        "positive_cameras": 3,
+        "pixels": 12582912,
+        "positive_pixels": 1786913,
+        "tp": 654426,
+        "fp": 95747,
+        "fn": 1132487,
+        "tn": 10700252,
+        "dice": 0.5158879123529908,
+        "iou": 0.34760710909032966,
+        "precision": 0.8723667740641159,
+        "recall": 0.3662327153028715,
+        "camera_macro_dice_positive_truth": 0.5121296462910127,
+        "blank_camera_fp_pixels": 0,
+        "blank_camera_pixels": 0
+      },
+      "joint_minus_original": {
+        "dice": 0.4925260310159533,
+        "iou": 0.33578811141115916,
+        "precision": -0.11000777832392294,
+        "recall": 0.35441121084238575,
+        "camera_macro_dice_positive_truth": 0.4911955157522173
+      }
+    }
+  },
+  "historical_au10_retention": {
+    "original": {
+      "fields": 21,
+      "cameras": 2,
+      "positive_cameras": 2,
+      "pixels": 5505024,
+      "positive_pixels": 1670599,
+      "tp": 1522974,
+      "fp": 18082,
+      "fn": 147625,
+      "tn": 3816343,
+      "dice": 0.9484044830469026,
+      "iou": 0.9018719343677106,
+      "precision": 0.9882664873956559,
+      "recall": 0.9116334919391188,
+      "camera_macro_dice_positive_truth": 0.947631696362633,
+      "blank_camera_fp_pixels": 0,
+      "blank_camera_pixels": 0
+    },
+    "joint": {
+      "fields": 21,
+      "cameras": 2,
+      "positive_cameras": 2,
+      "pixels": 5505024,
+      "positive_pixels": 1670599,
+      "tp": 1571830,
+      "fp": 43020,
+      "fn": 98769,
+      "tn": 3791405,
+      "dice": 0.9568433416558894,
+      "iou": 0.9172575700899674,
+      "precision": 0.9733597547759854,
+      "recall": 0.9408780922291944,
+      "camera_macro_dice_positive_truth": 0.9565023527899932,
+      "blank_camera_fp_pixels": 0,
+      "blank_camera_pixels": 0
+    },
+    "joint_minus_original": {
+      "dice": 0.008438858608986743,
+      "iou": 0.015385635722256819,
+      "precision": -0.01490673261967057,
+      "recall": 0.029244600290075584,
+      "camera_macro_dice_positive_truth": 0.00887065642736018
+    }
+  },
+  "paired_primary_bootstrap": {
+    "estimand": "Joint minus original Dice. Average the paired Dice changes of positive-truth cameras within each test condition, then weight conditions equally.",
+    "method": "Percentile bootstrap of camera pairs with replacement within each condition; fixed numbers of cameras. Blank-only cameras are reported separately. Small strata and a single split limit interpretation.",
+    "seed": 20261209,
+    "draws": 20000,
+    "positive_cameras": 7,
+    "cameras_by_condition": {
+      "au5_205kx": 2,
+      "au5_260kx": 2,
+      "cdse_330kx": 3
+    },
+    "mean_delta_by_condition": {
+      "au5_205kx": 0.012420984124445127,
+      "au5_260kx": -0.00039312774215130054,
+      "cdse_330kx": 0.49119551575221737
+    },
+    "equal_condition_mean_delta": 0.16774112404483707,
+    "interval_95": [
+      0.1580406506389701,
+      0.18535165155828767
+    ]
+  },
+  "checkpoint_sha256": {
+    "original": "39c2fadd371a39f07c88f47dbc6a132f3d1174097be19665cb6bb715c64bc023",
+    "joint": "4287e54fb821035ac54c95089e69ee03fa26aabf51640f4f5be2535df830bd02"
+  },
+  "training_manifest_sha256": "e4dbe3a89950c391a971088e2660084a1fefb1f259970c45ff87b28c8049d76b",
+  "field_data_sha256": {
+    "fields.h5": "6d6d356453e11fdcd16e094e9ec6bdc1d92054485afb344ae4ca54eb0fe08638",
+    "fields.csv": "ca52a0b8ddbc66cb6ef672c733b50fcf99986a0952cbf3946338dac2f81c27ad"
+  },
+  "mask_files_sha256": {
+    "original": "ac2fb4fc705130e7cac90bd129367c4e60134e45f5b8e2b1e2d08b1a8e9a3d6d",
+    "joint": "53f4eeb070ad8b9bd5cf06b96c13850ffdbea3c9c2726ec95ca26cab11dd4cf3"
+  },
+  "inference": {
+    "threshold": 0.8,
+    "tile_size": 256,
+    "overlap": 64,
+    "threads": 4,
+    "device": "cpu",
+    "dtype": "float32",
+    "torch_version": "2.12.0+cpu",
+    "inference_sha256": "76e87ec1323e628532b8c027c91a88df786a10a611c42f0ec20efa3af7fac475",
+    "transform_sha256": "064c6df934023b61d94b44caeb8423dc21af5c0e0a9b1247dbadd0db109b2f9e",
+    "model_sha256": "300354881dd0a0b24258ba41b2d0e0aa36f1d4ab39564ff86e3ad64747994477"
+  },
+  "coverage": "Transfer: 16 disjoint native 512\u00b2 fields per reserved 4096\u00b2 camera at fixed 4-by-4 lattice positions. Retention: 21 available historical fields on two cameras.",
+  "interpretation": "Train, validation and test fields from the joint experiment use distinct original cameras within each transfer condition. Previous audits included these transfer conditions. The retention cameras had appeared in historical validation.",
+  "equal_condition_pooled_dice": {
+    "conditions": [
+      "au5_205kx",
+      "au5_260kx",
+      "cdse_330kx"
+    ],
+    "paired_camera_bootstrap": {
+      "method": "Percentile bootstrap of equal-condition pooled Dice changes. Resample paired original/joint whole-camera confusion counts within condition and truth-presence strata, preserving numbers of blank and positive cameras.",
+      "seed": 20261209,
+      "draws": 20000,
+      "interval_95": [
+        0.15812189443882618,
+        0.1853717947880783
+      ],
+      "scope": "Descriptive uncertainty conditional on these few cameras, the observed blank/positive composition and the fixed split."
+    },
+    "original": 0.03200035952404833,
+    "joint": 0.20019964368439255,
+    "joint_minus_original": 0.16819928416034421,
+    "definition": "Pool confusion counts within each primary test condition, compute its Dice, then take the unweighted mean across conditions."
+  },
+  "output_sha256": {
+    "cameras.csv": "76a5545dfed1df0883d5a6a6f1fda2969f08ba03dfaa56725f431bb70be3ce3b",
+    "fields.csv": "48b40eeacc15e094df571b6722800c72602b4f19e43c842ebc9a5f4592845c02"
+  }
+}

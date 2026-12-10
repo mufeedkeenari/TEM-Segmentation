@@ -12,7 +12,7 @@ import h5py
 import numpy as np
 import requests
 
-from src.data.prepare_au import SOURCE, selected_cameras
+from src.data.prepare_au import SESSIONS, SOURCE, selected_cameras
 
 
 class RangeReader(io.RawIOBase):
@@ -78,8 +78,8 @@ class RangeReader(io.RawIOBase):
         return count
 
 
-def fetch(destination, workers=4):
-    """Copy all acquisition metadata and 15 complete image/mask pairs into local HDF5."""
+def fetch(destination, workers=4, session="august-transfer"):
+    """Copy all acquisition metadata and the selected complete image/mask pairs into local HDF5."""
     if destination.exists():
         raise FileExistsError(destination)
     if not 1 <= workers <= 12:
@@ -88,7 +88,7 @@ def fetch(destination, workers=4):
     requests_list = []
     with h5py.File(reader, "r") as remote:
         table = remote["metadata/table"]
-        cameras = selected_cameras(table)
+        cameras = selected_cameras(table, session)
         metadata = table[:]
         columns = {
             f"values_block_{i}_kind": table.attrs[f"values_block_{i}_kind"]
@@ -139,5 +139,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--session", choices=SESSIONS, default=SESSIONS[0])
     args = parser.parse_args()
     fetch(**vars(args))

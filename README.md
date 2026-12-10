@@ -79,7 +79,7 @@ python -m pytest tests/
 jupyter notebook notebooks/01_eda.ipynb
 ```
 
-The [joint Au/CdSe training study](https://github.com/mufeedkeenari/TEM-Segmentation/pull/2) compares checkpoints on held-out micrographs from both materials.
+The joint U-Net also trained on 5 nm gold at 205 and 260 k× and 5 nm CdSe at 330 k×. On eight held-out micrographs, mean Dice across those three conditions rose from 0.0320 to 0.2002. The largest gain was on CdSe, from 0.0234 to 0.5159. On ten gold micrographs from a separate 260 k× session, Dice fell from 0.7480 to 0.6784 as false positives increased. [Joint training and paired results](reports/joint_training/README.md) · [Model weights and predicted masks](https://github.com/mufeedkeenari/TEM-Segmentation/releases/tag/tem-joint-results-2026-12-10)
 
 ## License
 

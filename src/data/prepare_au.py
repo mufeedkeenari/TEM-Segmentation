@@ -1,4 +1,4 @@
-"""Prepare the 5 nm Au, 205 kx and 260 kx transfer check from the MDF camera collection."""
+"""Prepare fixed native fields from the August or October 5 nm Au acquisitions."""
 
 import argparse
 import csv
@@ -15,9 +15,10 @@ from src.data.camera_fields import standardized_fields
 SOURCE = "https://data.materialsdatafacility.org/foundry/hrtem_nanoparticles_generalization_v1.1/Au_on_UTC.h5"
 SOURCE_DOI = "10.18126/z4mr-xwk5"
 MAGNIFICATIONS = (205000, 260000)
+SESSIONS = ("august-transfer", "october-holdout")
 
 
-def selected_cameras(table):
+def selected_cameras(table, session="august-transfer"):
     """Select by acquisition metadata and require the keys of the recorded release."""
     # Pandas stores column names in protocol-0 attribute text. Read as text only.
     columns = [
@@ -38,6 +39,11 @@ def selected_cameras(table):
         ]
         if reported != expected:
             raise ValueError(f"Unexpected metadata columns: {reported}")
+    if session not in SESSIONS:
+        raise ValueError(f"Unknown camera selection {session}")
+    october = session == "october-holdout"
+    session_date = "10/06/21" if october else "08/26/21"
+    magnifications = (260000,) if october else MAGNIFICATIONS
     selected = []
     for row in table[:]:
         size, nm_per_px, exposure, mag, voltage = row["values_block_0"]
@@ -45,11 +51,11 @@ def selected_cameras(table):
             s.decode() for s in row["values_block_2"]
         ]
         if (date, material, size, support) != (
-            "08/26/21",
+            session_date,
             "Au",
             5.0,
             "UT Carbon",
-        ) or mag not in MAGNIFICATIONS:
+        ) or mag not in magnifications:
             continue
         selected.append(
             {
@@ -66,7 +72,11 @@ def selected_cameras(table):
             }
         )
     selected.sort(key=lambda c: (c["magnification"], c["camera_key"]))
-    expected = [(f"{i:04}", 205000 if i < 6 else 260000) for i in range(15)]
+    expected = (
+        [(f"{i:04}", 260000) for i in range(199, 209)]
+        if october
+        else [(f"{i:04}", 205000 if i < 6 else 260000) for i in range(15)]
+    )
     if [(c["camera_key"], c["magnification"]) for c in selected] != expected:
         raise ValueError(
             "The selected camera acquisition differs from the recorded MDF release"
@@ -74,7 +84,7 @@ def selected_cameras(table):
     return selected
 
 
-def prepare(source, destination):
+def prepare(source, destination, session="august-transfer"):
     if destination.exists():
         raise FileExistsError(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -82,7 +92,7 @@ def prepare(source, destination):
         stage = Path(tmp) / "fields"
         stage.mkdir()
         with h5py.File(source, "r") as src, h5py.File(stage / "fields.h5", "w") as out:
-            selected = selected_cameras(src["metadata/table"])
+            selected = selected_cameras(src["metadata/table"], session)
             shape = (4 * len(selected), 512, 512)
             images = out.create_dataset("images", shape, dtype="f4")
             labels = out.create_dataset("labels", shape, dtype="u1")
@@ -126,5 +136,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="MDF Au_on_UTC.h5")
     parser.add_argument("destination", type=Path, help="Fresh directory")
+    parser.add_argument("--session", choices=SESSIONS, default=SESSIONS[0])
     args = parser.parse_args()
-    prepare(args.source, args.destination)
+    prepare(**vars(args))
