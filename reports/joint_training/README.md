@@ -1,19 +1,26 @@
 # Multi-condition TEM segmentation
 
-## December 9 checkpoint
+Fine-tuning improved CdSe segmentation on all three held-out CdSe micrographs. Its effect on gold depended on the acquisition. Dice improved slightly at 205 k× and declined at 260 k×, including on nine of ten micrographs from a separate October session. [Paired test results](../joint_paired/metrics.json) · [October session results](../au_session_holdout/README.md)
 
-Training and the independent October test are complete. The original checkpoint has predictions for all 149 evaluation fields (128 primary test fields and 21 historical retention fields). Its condition-specific primary Dice was 0.0565 for 205 k× Au, 0.0161 for 260 k× Au and 0.0234 for CdSe. The 21 historical Au fields reproduced the earlier Dice of 0.9484. The primary joint-versus-original comparison is pending.
+## Results on held-out micrographs
 
-The joint scorer stopped after **111 of 149** fields. Each saved mask passed its SHA-256 check. The next field has global index 351. **38 fields remain.** The progress archive on the release contains the complete original predictions and the partial joint predictions. Its two directories can be extracted into the same score directory used by the commands below. The cache is tied to the recorded inputs, software and source-file bytes. [Checkpoints and progress archive](https://github.com/mufeedkeenari/TEM-Segmentation/releases/tag/tem-joint-2026-12-09)
+Both checkpoints segmented the same 128 native fields from eight micrographs reserved from training and validation. At the fixed 0.80 threshold, mean Dice across the three conditions rose from **0.0320 to 0.2002**. Each row pools all pixels in that condition, including blank fields. Precision and recall are shown in original-to-joint order.
 
-From the existing experiment checkout, these commands resume the joint scorer and produce the paired report.
+| Primary test condition | Micrographs | Fields with particles / all fields | Original Dice | Joint Dice | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Au 5 nm, 205 k× | 2 | 7 / 32 | 0.0565 | 0.0695 | 2.91% → 3.61% | 91.92% → 91.97% |
+| Au 5 nm, 260 k× | 3 | 2 / 48 | 0.0161 | 0.0152 | 0.82% → 0.77% | 84.81% → 83.79% |
+| CdSe 5 nm, 330 k× | 3 | 28 / 48 | 0.0234 | 0.5159 | 98.24% → 87.24% | 1.18% → 36.62% |
 
-```bash
-python -m src.inference.paired_joint score ../verification-data/joint-fields data/processed/joint-20261209/weights.pth ../verification-data/joint-scores/joint --threads 4
-python -m src.inference.paired_joint compare ../verification-data/joint-fields ../verification-data/joint-scores/original ../verification-data/joint-scores/joint reports/joint_training/training.json reports/joint_paired
-```
+CdSe accounted for most of the gain. The joint model recovered over a third of its labeled particle pixels, and introduced false positives in 9 of 20 blank fields. The original model marked none of those blank fields. For 260 k× gold, only two test fields contained labeled particles. The joint model marked foreground in 26 of 46 blank fields, up from 21. [Field counts](../joint_paired/fields.csv) · [Micrograph counts](../joint_paired/cameras.csv)
 
-The scorer checks the input and checkpoint digests and reuses individually verified predictions. The original run and the October results are already saved. After the comparison, publish the per-condition scores and the historical Au retention result in this pull request. [Experiment pull request](https://github.com/mufeedkeenari/TEM-Segmentation/pull/2)
+The mean Dice gain was **0.1682**. Resampling the same camera pairs within each condition and preserving the numbers of blank and positive cameras gave a descriptive 95% bootstrap interval of **0.1581 to 0.1854**. Each condition contributed only two or three cameras from its original session. The independent gold session below measures how the result changed on another acquisition date. [Metrics and bootstrap specification](../joint_paired/metrics.json)
+
+On the original 10 nm gold condition at 330 k×, pooled Dice rose from **0.9484 to 0.9568**. Recall rose from 91.16% to 94.09%, while precision fell from 98.83% to 97.34%. These 21 fields came from two micrographs used in historical validation. They provide a separate check of performance on the original condition. All 21 original field confusion counts reproduced the earlier audit. [Historical camera audit](../au_camera_groups/historical_overlap.json) · [Paired counts](../joint_paired/fields.csv)
+
+The images below show the positive field closest to the median annotated particle area among positive fields in each condition. The gold examples show particles that both models outlined well. The pooled scores above also include the many blank fields where both models marked background as particles. [Figure selection and rendering](../../examples/show_joint_errors.py)
+
+![Measured TEM fields and pixel errors for the original and joint models on Au and CdSe](../joint_paired/field_errors.png)
 
 ## Independent acquisition
 
@@ -36,7 +43,7 @@ Fine-tuning used 96 Adam updates at a learning rate of 0.00005. Each batch conta
 
 We selected the earliest fine-tuned epoch with the highest mean of the three condition-specific validation Dice scores. Epoch 4 scored 0.3422, compared with 0.2084 for the starting checkpoint and 0.2704 for epoch 6. The released weights therefore reflect 64 optimizer updates and 64 sampled crops per condition. The first validation crop layout missed all annotated particles in the 260 k× gold validation sample. Before the first weight update, we changed the layout to sample two opposite quadrants from every validation field. The final 160 validation crops included foreground in all three conditions. Both checkpoints used the historical threshold of 0.80. [Training history](training.json)
 
-At test time both models use overlapping 256 × 256 tiles and the same blending rule across each selected field. Pooled Dice is twice the number of correctly labeled particle pixels divided by the sum of predicted and annotated particle pixels. Background errors on blank fields count in the pooled score. The planned primary comparison weights the three condition-specific pooled Dice scores equally. [Paired evaluation implementation](../../src/inference/paired_joint.py)
+At test time both models use overlapping 256 × 256 tiles and the same blending rule across each selected field. Pooled Dice is twice the number of correctly labeled particle pixels divided by the sum of predicted and annotated particle pixels. False positives on blank fields count in the pooled score. The primary comparison gives each of the three condition-specific pooled Dice scores equal weight. [Paired evaluation implementation](../../src/inference/paired_joint.py)
 
 ## Reproduce
 
@@ -50,13 +57,13 @@ curl -fL https://data.materialsdatafacility.org/foundry/hrtem_nanoparticles_gene
 python -m src.data.joint_fields data/raw/au_transfer.h5 data/raw/cdse.h5 data/raw/au_10nm_images.h5 data/raw/au_10nm_labels.h5 data/processed/joint-fields
 ```
 
-Download both checkpoints from the experiment release into `data/processed`. To fit another checkpoint with the frozen recipe, use a fresh output directory. The release contains the exact weights used for the reported comparison. [Model weights](https://github.com/mufeedkeenari/TEM-Segmentation/releases/tag/tem-joint-2026-12-09)
+Download both checkpoints from the results release into `data/processed`. The release includes the scored weights, both sets of predicted masks and their SHA-256 checksums. To repeat fine-tuning, run the following command with a fresh output directory. [Weights and predictions](https://github.com/mufeedkeenari/TEM-Segmentation/releases/tag/tem-joint-results-2026-12-10)
 
 ```bash
 python -m src.engine.train_joint data/processed/joint-fields data/processed/unet_tem_weights.pth data/processed/joint-retrain --threads 4
 ```
 
-To score the released checkpoints and compare them with the published training record, run the following commands. The score commands can resume interrupted inference on matching inputs. The comparison requires a fresh output directory.
+To repeat inference from the released weights, run the two `score` commands below. To reproduce the comparison directly from the saved predictions, extract `paired_masks.zip` into `data/processed/joint-scores` and start at `compare`. The comparison checks both mask files, inputs and checkpoint identities and requires a fresh output directory.
 
 ```bash
 python -m src.inference.paired_joint score data/processed/joint-fields data/processed/unet_tem_weights.pth data/processed/joint-scores/original --threads 4
